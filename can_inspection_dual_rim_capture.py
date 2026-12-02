@@ -13,10 +13,7 @@ from queue import Queue, Empty, Full
 
 import cv2
 import numpy as np
-from hailo_platform import (
-    HEF, VDevice, HailoStreamInterface, InferVStreams, ConfigureParams,
-    InputVStreamParams, OutputVStreamParams, FormatType,
-)
+HEF_PATH = Path(__file__).resolve().parent / 'can_grading_model_hailo_model' / 'can_grading_model.hef'
 
 # [DB] inspection_db.py lives next to this file. It is imported INSIDE the
 # db_writer thread (not here), because sqlite3 connections belong to the thread
