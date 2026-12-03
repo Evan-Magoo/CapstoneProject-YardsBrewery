@@ -1,6 +1,6 @@
 # Yards inspection dashboard
 
-Use `can_tester_dbLogging.py` as the camera-owning inspection program and
+Use `python -m old_can_testers.can_tester_dbLogging` from the repository root as the camera-owning inspection program and
 `dashboard/app.py` as the read-only browser dashboard. Do not run multiple
 inspection scripts against the same camera.
 
@@ -29,7 +29,7 @@ python dashboard/run.py --server.port 8503
 
 In a second terminal, use the team's existing Python 3.12 inspection environment
 (with its working Ultralytics/OpenCV dependencies) and run
-`python can_tester_dbLogging.py` from the repository root. The two environments
+`python -m old_can_testers.can_tester_dbLogging` from the repository root. The two environments
 can share the same database and preview files; no model-package upgrade is needed
 just to run the dashboard. If making a new inspection environment, install and
 validate its model dependencies separately.
@@ -118,3 +118,13 @@ Pi performance, model accuracy, real camera operation, or network reachability.
 The test requirements include OpenCV for synthetic images; they do not install
 Ultralytics or modify the Pi's working inspection environment. A virtual environment
 must be created on each host, not copied from macOS to the Pi.
+
+## Current main integration status
+
+Main now uses `can_inspection_dual_rim_capture.py` for Hailo inspection.
+The preview and heartbeat integration described here remains in the archived
+`old_can_testers/can_tester_dbLogging.py` workflow. Do not replace the current Pi
+inspection command with this legacy workflow without team validation. Wiring
+the current Hailo workflow to dashboard previews and station status remains
+follow-up work. Run legacy scripts as modules from the repository root so shared
+modules and assets resolve correctly.

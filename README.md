@@ -1,7 +1,7 @@
 # Web dashboard on Rovena’s branch
 
 The integrated browser dashboard uses the team’s SQLite schema, live camera previews,
-session records and failed-can images. Start `can_tester_dbLogging.py` for inspection,
+session records and failed-can images. Start `python -m old_can_testers.can_tester_dbLogging` for inspection,
 and `python dashboard/run.py` in a **Python 3.12** environment for the dashboard.
 Create `.venv-dashboard-py312` using the setup instructions below; the launcher
 checks that the dashboard is actually running on Python 3.12.

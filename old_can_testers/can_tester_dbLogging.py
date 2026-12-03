@@ -9,7 +9,7 @@ from pathlib import Path
 import inspections_db
 from inspection_preview import PreviewPublisher
 
-METRICS_FILE = Path(__file__).resolve().parent / 'shared_data' / 'live_metrics.json'
+METRICS_FILE = Path(__file__).resolve().parents[1] / 'shared_data' / 'live_metrics.json'
 
 
 def get_desktop_path():
@@ -120,7 +120,7 @@ def main():
         cap.set(cv2.CAP_PROP_FPS, 120)
         time.sleep(1)
 
-        model = YOLO(str(Path(__file__).resolve().parent / "can_grading_model.pt"))
+        model = YOLO(str(Path(__file__).resolve().parents[1] / "can_grading_model.pt"))
 
         # --- DISPLAY & SCREEN CONFIGURATION ---
         SCREEN_WIDTH = 1920

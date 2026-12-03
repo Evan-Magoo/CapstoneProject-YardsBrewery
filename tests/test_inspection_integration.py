@@ -12,7 +12,7 @@ from unittest.mock import patch, MagicMock
 import numpy as np
 import cv2
 import inspections_db
-import can_tester_dbLogging as inspection
+from old_can_testers import can_tester_dbLogging as inspection
 
 class PipelineTests(unittest.TestCase):
     def test_frame_to_database_preview_and_json(self):

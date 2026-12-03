@@ -33,7 +33,7 @@ if DEMO:
 refresh = st.sidebar.toggle('Live updates', value=True)
 st.sidebar.caption('Refreshes every 2 seconds. Monitoring only; camera and machine controls stay on the host.')
 with st.sidebar.expander('Connect the station'):
-    st.caption('On the host, run can_tester_dbLogging.py and this dashboard using the same database path.')
+    st.caption('On the host, run python -m old_can_testers.can_tester_dbLogging and this dashboard using the same database path.')
 
 def read_data():
     with closing(sqlite3.connect(DB_PATH.resolve().as_uri() + '?mode=ro', uri=True, timeout=2)) as db:
@@ -54,7 +54,7 @@ def show_image(path, caption, unavailable):
 @st.fragment(run_every='2s' if refresh else None)
 def dashboard():
     if not DB_PATH.exists():
-        st.info('Waiting for inspection data. Start can_tester_dbLogging.py on this host.')
+        st.info('Waiting for inspection data. Run python -m old_can_testers.can_tester_dbLogging on this host.')
         return
     try:
         sessions, all_cans = read_data()
