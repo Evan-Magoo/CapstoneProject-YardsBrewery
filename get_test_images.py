@@ -1,3 +1,4 @@
+""" Allows for capturing test images from the ELP camera """
 import cv2
 import time
 from pathlib import Path

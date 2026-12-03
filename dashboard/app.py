@@ -36,12 +36,27 @@ with st.sidebar.expander('Connect the station'):
     st.caption('On the host, run python -m old_can_testers.can_tester_dbLogging and this dashboard using the same database path.')
 
 def read_data():
+    """Read inspection data from the SQLite database.
+
+    Returns:
+        tuple: A tuple containing two DataFrames - sessions and cans.
+    """
     with closing(sqlite3.connect(DB_PATH.resolve().as_uri() + '?mode=ro', uri=True, timeout=2)) as db:
         sessions = pd.read_sql_query('SELECT * FROM sessions ORDER BY start_time DESC', db)
         cans = pd.read_sql_query('SELECT * FROM cans ORDER BY id DESC', db)
     return sessions, cans
 
 def show_image(path, caption, unavailable):
+    """Display an image in the Streamlit app.
+
+    Args:
+        path (Path): The path to the image file.
+        caption (str): The caption to display below the image.
+        unavailable (str): The message to display if the image is unavailable.
+
+    Raises:
+        ValueError: If the image path is invalid.
+    """
     try:
         path = Path(path)
         if path.is_file():
@@ -53,6 +68,7 @@ def show_image(path, caption, unavailable):
 
 @st.fragment(run_every='2s' if refresh else None)
 def dashboard():
+    """Update the dashboard with the latest inspection data."""
     if not DB_PATH.exists():
         st.info('Waiting for inspection data. Run python -m old_can_testers.can_tester_dbLogging on this host.')
         return
