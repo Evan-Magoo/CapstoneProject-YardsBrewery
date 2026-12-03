@@ -2,3 +2,13 @@
 __pycache__/
 .DS.Store
 .DS_Store
+data/
+.venv-dashboard/
+.venv-dashboard-py312/
+failed_cans/
+shared_data/*.jpg
+shared_data/*.tmp
+shared_data/status.json
+inspections.db*
+
+shared_data/live_metrics.json

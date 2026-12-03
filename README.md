@@ -1,3 +1,17 @@
+# Web dashboard on Rovena’s branch
+
+The integrated browser dashboard uses the team’s SQLite schema, live camera previews,
+session records and failed-can images. Start `python -m old_can_testers.can_tester_dbLogging` for inspection,
+and `python dashboard/run.py` in a **Python 3.12** environment for the dashboard.
+Create `.venv-dashboard-py312` using the setup instructions below; the launcher
+checks that the dashboard is actually running on Python 3.12.
+
+See [dashboard setup and validation](dashboard/README.md) for installation, shared
+network access, sample mode and the Pi test checklist. The older inspection scripts
+below do not provide the full preview/image pipeline.
+
+---
+
 # Can Rim Inspection (`can_tester.py`)
 
 ## About the project
@@ -93,3 +107,8 @@ The "good" class name is hard-coded as `good_cans`. If the model uses different 
 
 - **Frame size.** The inspection region is 900 px, but the script does not set the camera resolution. If the camera's frames are smaller than 900 x 900, the region won't fit in the frame. Set the resolution with `cap.set(cv2.CAP_PROP_FRAME_WIDTH, ...)` and `cap.set(cv2.CAP_PROP_FRAME_HEIGHT, ...)`, or lower `square_size`.
 - **Unused values.** `PIXELS_PER_INCH` and `THEORETICAL_PPI` are computed but not used in the inspection yet.
+
+## Network performance dashboard
+
+Rovena's Streamlit dashboard provides saved session metrics and CSV logs for
+viewing on devices on the same LAN. See [dashboard setup](dashboard/README.md).
