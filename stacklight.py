@@ -1,4 +1,4 @@
- """Control a three-color stack light through three GPIO-driven relay inputs."""
+"""Control a three-color stack light through three GPIO-driven relay inputs."""
 
 from contextlib import ExitStack
 import argparse

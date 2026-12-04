@@ -32,7 +32,7 @@ results = model.train(
     # --- MULTI-IMAGE & COLOR AUGMENTATIONS (B&W TUNED) ---
     hsv_h=0.0,                   # Disabled (0.0) because images are black-and-white (no color hue exists)
     hsv_s=0.0,                   # Disabled (0.0) because grayscale images have zero color saturation
-    hsv_v=0.20,                  # Varies brightness/exposure by ±20% so the model handles minor LED ring-light glare and shadow shifts
+    hsv_v=0.1,                  # Varies brightness/exposure by ±20% so the model handles minor LED ring-light glare and shadow shifts
 
     # --- PRESERVE SMALL DEFECTS ---
     auto_augment=None,
