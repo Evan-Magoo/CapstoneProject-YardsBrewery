@@ -17,7 +17,6 @@ Documentation: python -m pydoc can_inspector
 """
 import json
 import csv
-import ctypes
 import os
 import sys
 import time
@@ -595,28 +594,16 @@ def publish_shared_metrics():
 
 
 # ---------------------- SESSION TEXT REPORT ----------------------
-def get_desktop_path():
-    """Resolve the real Windows Desktop, including OneDrive redirection."""
-    if sys.platform == "win32":
-        buffer = ctypes.create_unicode_buffer(32768)
-        # CSIDL_DESKTOPDIRECTORY = 0x10; current configured folder = 0.
-        result = ctypes.windll.shell32.SHGetFolderPathW(
-            None, 0x10, None, 0, buffer
-        )
-        if result != 0 or not buffer.value:
-            raise OSError(f"Could not locate Windows Desktop (HRESULT {result})")
-        return Path(buffer.value)
-    return Path.home() / "Desktop"
+LOG_DIRECTORY = Path(__file__).resolve().parent / "logs"
 
 
 def save_session_log(start_time, end_time, image_count, pass_count,
                      fail_count, exit_status, error_message):
-    """Write one uniquely named report for this inspection session."""
+    """Write one uniquely named report in the project logs folder."""
     pass_rate = pass_count / image_count * 100 if image_count else 0.0
-    desktop = get_desktop_path()
     filename = f"Can_Inspection_Log_{start_time:%Y-%m-%d_%H-%M-%S_%f}.txt"
-    desktop.mkdir(parents=True, exist_ok=True)
-    log_path = desktop / filename
+    LOG_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    log_path = LOG_DIRECTORY / filename
     report = (
         "YARDS BREWING - CAN INSPECTION LOG\n\n"
         "SESSION INFORMATION\n"
@@ -738,7 +725,7 @@ def dashboard_preview_worker():
                 last_frame_at = frame_at
             except Exception as exc:
                 print(f'[PREVIEW ERROR] {exc}', file=sys.stderr, flush=True)
-        stop_event.wait(1)
+        stop_event.wait(1.0)
 
 
 def wall_time(monotonic_ts):
