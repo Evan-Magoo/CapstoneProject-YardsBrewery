@@ -1,0 +1,850 @@
+[2026-12-03 13:17:18.953] [10995] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:17:18.954] [10995] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:17:18.989] [10995] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 13:17:19.001] [10995] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 13:17:19.001] [10995] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 13:17:19.001] [10995] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 13:17:19.013] [10995] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 13:17:19.014] [10995] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 13:17:19.014] [10995] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 13:17:19.057] [10995] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 52.962111 milliseconds
+[2026-12-03 13:17:19.057] [10995] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 53.266277 milliseconds
+[2026-12-03 13:17:19.199] [11023] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.238332 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:17:19.199] [11023] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.270758 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:17:19.199] [11023] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 13:17:19.199] [11023] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 13:17:19.199] [11023] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 13:17:19.199] [11023] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 13:17:19.200] [11023] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 13:17:19.200] [11023] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 13:17:19.200] [11023] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:17:19.200] [11023] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 13:17:19.200] [11023] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:26:56.886] [11854] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:26:56.886] [11854] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:26:56.939] [11854] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 13:26:56.954] [11854] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 13:26:56.954] [11854] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 13:26:56.954] [11854] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 13:26:56.971] [11854] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 13:26:56.973] [11854] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 13:26:56.973] [11854] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 13:26:57.025] [11854] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 69.362471 milliseconds
+[2026-12-03 13:26:57.025] [11854] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 69.97771 milliseconds
+[2026-12-03 13:26:57.170] [11873] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.56785 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:26:57.170] [11873] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.616516 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 13:26:57.172] [11873] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:27:09.148] [11874] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 13:27:09.148] [11874] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 13:27:09.148] [11874] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 13:27:09.148] [11875] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 13:27:09.149] [11874] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:27:09.149] [11873] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:27:09.149] [11873] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:27:09.150] [11873] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.803016 ms
+[2026-12-03 13:27:09.150] [11873] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.832775 ms
+[2026-12-03 13:27:56.348] [12152] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:27:56.348] [12152] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:27:56.382] [12152] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 13:27:56.395] [12152] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 13:27:56.395] [12152] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 13:27:56.395] [12152] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 13:27:56.401] [12152] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 13:27:56.401] [12152] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 13:27:56.401] [12152] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 13:27:56.426] [12152] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 31.06562 milliseconds
+[2026-12-03 13:27:56.427] [12152] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 31.355359 milliseconds
+[2026-12-03 13:27:56.579] [12173] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.184184 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:27:56.579] [12173] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.212073 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:27:56.579] [12173] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 13:27:56.579] [12173] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 13:27:56.579] [12173] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 13:27:56.579] [12173] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 13:27:56.580] [12173] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 13:27:56.580] [12173] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 13:27:56.580] [12173] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:27:56.580] [12173] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 13:27:56.580] [12173] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:28:50.277] [12174] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 13:28:50.277] [12174] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 13:28:50.277] [12174] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 13:28:50.277] [12175] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 13:28:50.278] [12174] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:28:50.279] [12173] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:28:50.280] [12175] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:28:50.280] [12173] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:28:50.281] [12173] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.44985 ms
+[2026-12-03 13:28:50.281] [12173] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.491961 ms
+[2026-12-03 13:29:19.998] [12618] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:29:19.998] [12618] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:29:20.023] [12618] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 13:29:20.035] [12618] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 13:29:20.035] [12618] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 13:29:20.035] [12618] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 13:29:20.042] [12618] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 13:29:20.043] [12618] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 13:29:20.043] [12618] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 13:29:20.069] [12618] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 33.005409 milliseconds
+[2026-12-03 13:29:20.069] [12618] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 33.247611 milliseconds
+[2026-12-03 13:29:20.214] [12644] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.232536 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:29:20.214] [12644] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.276147 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:29:20.216] [12644] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 13:29:20.216] [12644] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 13:29:20.216] [12644] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 13:29:20.216] [12644] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 13:29:20.218] [12644] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 13:29:20.218] [12644] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 13:29:20.219] [12644] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:29:20.219] [12644] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 13:29:20.219] [12644] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:29:46.965] [12646] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 13:29:46.965] [12645] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 13:29:46.965] [12645] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 13:29:46.965] [12645] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 13:29:46.965] [12645] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:29:46.965] [12644] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:29:46.965] [12646] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:29:46.965] [12644] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:29:46.965] [12644] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.357351 ms
+[2026-12-03 13:29:46.965] [12644] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.369647 ms
+[2026-12-03 13:37:46.311] [13304] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:37:46.311] [13304] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:37:46.337] [13304] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 13:37:46.350] [13304] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 13:37:46.351] [13304] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 13:37:46.351] [13304] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 13:37:46.357] [13304] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 13:37:46.357] [13304] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 13:37:46.357] [13304] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 13:37:46.378] [13304] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 26.725014 milliseconds
+[2026-12-03 13:37:46.378] [13304] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 26.95857 milliseconds
+[2026-12-03 13:37:46.524] [13330] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.610164 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:37:46.524] [13330] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.671571 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:37:46.525] [13330] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 13:37:46.525] [13330] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 13:37:46.525] [13330] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 13:37:46.525] [13330] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 13:37:46.525] [13330] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 13:37:46.525] [13330] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 13:37:46.526] [13330] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:37:46.526] [13330] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 13:37:46.526] [13330] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:41:02.953] [13332] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 13:41:02.953] [13331] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 13:41:02.953] [13331] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 13:41:02.953] [13331] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 13:41:02.953] [13331] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:41:02.953] [13330] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:41:02.953] [13332] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 13:41:02.953] [13330] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 13:41:02.954] [13330] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.348333 ms
+[2026-12-03 13:41:02.954] [13330] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.359165 ms
+[2026-12-03 13:43:25.431] [14207] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:43:25.431] [14207] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 13:43:25.458] [14207] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 13:43:25.470] [14207] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 13:43:25.473] [14207] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 13:43:25.473] [14207] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 13:43:25.481] [14207] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 13:43:25.481] [14207] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 13:43:25.481] [14207] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 13:43:25.498] [14207] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 24.377265 milliseconds
+[2026-12-03 13:43:25.498] [14207] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 24.623374 milliseconds
+[2026-12-03 13:43:25.636] [14232] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.49672 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:43:25.636] [14232] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.52772 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 13:43:25.637] [14232] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 13:43:25.637] [14232] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 13:43:25.637] [14232] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 13:43:25.637] [14232] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 13:43:25.637] [14232] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 13:43:25.637] [14232] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 13:43:25.638] [14232] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 13:43:25.638] [14232] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 13:43:25.638] [14232] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 14:00:27.804] [14234] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 14:00:27.804] [14233] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 14:00:27.804] [14233] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 14:00:27.804] [14233] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 14:00:27.804] [14233] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 14:00:27.804] [14232] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 14:00:27.804] [14234] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 14:00:27.805] [14232] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 14:00:27.805] [14232] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.348091 ms
+[2026-12-03 14:00:27.805] [14232] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.358498 ms
+[2026-12-03 15:11:53.685] [21571] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 15:11:53.685] [21571] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 15:11:53.734] [21571] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 15:11:53.747] [21571] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 15:11:53.747] [21571] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 15:11:53.748] [21571] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 15:11:53.754] [21571] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 15:11:53.754] [21571] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 15:11:53.754] [21571] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 15:11:53.792] [21571] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 44.070871 milliseconds
+[2026-12-03 15:11:53.792] [21571] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 44.423461 milliseconds
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.315425 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.349962 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 15:11:53.938] [21598] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 15:21:44.961] [21599] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 15:21:44.961] [21599] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 15:21:44.961] [21599] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 15:21:44.961] [21600] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 15:21:44.962] [21599] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 15:21:44.962] [21598] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 15:21:44.963] [21600] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 15:21:44.964] [21598] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 15:21:44.965] [21598] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.615442 ms
+[2026-12-03 15:21:44.965] [21598] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.646867 ms
+[2026-12-03 16:34:36.911] [27766] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 16:34:36.911] [27766] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 16:34:36.934] [27766] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 16:34:36.946] [27766] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 16:34:36.946] [27766] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 16:34:36.946] [27766] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 16:34:36.952] [27766] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 16:34:36.952] [27766] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 16:34:36.952] [27766] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 16:34:36.970] [27766] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 23.124249 milliseconds
+[2026-12-03 16:34:36.970] [27766] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 23.331915 milliseconds
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.254258 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.342536 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 16:34:37.108] [27787] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 16:34:37.109] [27787] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 16:34:37.109] [27787] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 16:34:37.109] [27787] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 16:35:12.562] [27789] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 16:35:12.562] [27788] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 16:35:12.562] [27788] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 16:35:12.562] [27788] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 16:35:12.562] [27788] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 16:35:12.562] [27787] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 16:35:12.562] [27789] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 16:35:12.562] [27787] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 16:35:12.563] [27787] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.411924 ms
+[2026-12-03 16:35:12.563] [27787] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.436998 ms
+[2026-12-03 16:36:09.142] [28174] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 16:36:09.142] [28174] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 16:36:09.183] [28174] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 16:36:09.198] [28174] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 16:36:09.198] [28174] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 16:36:09.198] [28174] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 16:36:09.204] [28174] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 16:36:09.205] [28174] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 16:36:09.205] [28174] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 16:36:09.237] [28174] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 38.334433 milliseconds
+[2026-12-03 16:36:09.237] [28174] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 38.626247 milliseconds
+[2026-12-03 16:36:09.382] [28199] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.309073 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 16:36:09.382] [28199] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.349202 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 16:36:09.383] [28199] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 16:36:09.384] [28199] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 16:37:03.925] [28201] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 16:37:03.925] [28200] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 16:37:03.925] [28200] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 16:37:03.925] [28200] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 16:37:03.925] [28200] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 16:37:03.925] [28199] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 16:37:03.925] [28201] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 16:37:03.925] [28199] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 16:37:03.926] [28199] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.346166 ms
+[2026-12-03 16:37:03.926] [28199] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.358739 ms
+[2026-12-03 16:38:17.292] [28449] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 16:38:17.292] [28449] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 16:38:17.320] [28449] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 16:38:17.333] [28449] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 16:38:17.333] [28449] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 16:38:17.333] [28449] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 16:38:17.341] [28449] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 16:38:17.341] [28449] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 16:38:17.341] [28449] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 16:38:17.365] [28449] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 31.776791 milliseconds
+[2026-12-03 16:38:17.365] [28449] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 31.974716 milliseconds
+[2026-12-03 16:38:17.502] [28468] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.252925 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 16:38:17.502] [28468] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.349388 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 16:38:17.503] [28468] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 16:58:25.347] [28470] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 16:58:25.347] [28469] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 16:58:25.347] [28469] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 16:58:25.347] [28469] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 16:58:25.347] [28469] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 16:58:25.347] [28468] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 16:58:25.347] [28470] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 16:58:25.347] [28468] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 16:58:25.348] [28468] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.346721 ms
+[2026-12-03 16:58:25.348] [28468] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.357962 ms
+[2026-12-03 17:07:24.316] [31528] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:07:24.316] [31528] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:07:24.356] [31528] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:07:24.368] [31528] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:07:24.368] [31528] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:07:24.368] [31528] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:07:24.375] [31528] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:07:24.375] [31528] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:07:24.375] [31528] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:07:24.399] [31528] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 30.097033 milliseconds
+[2026-12-03 17:07:24.399] [31528] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 30.427514 milliseconds
+[2026-12-03 17:07:24.532] [31550] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.212314 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:07:24.532] [31550] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.241314 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:07:24.532] [31550] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:07:24.532] [31550] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:07:24.532] [31550] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:07:24.532] [31550] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:07:24.533] [31550] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:07:24.533] [31550] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:07:24.534] [31550] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:07:24.534] [31550] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:07:24.534] [31550] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:10:20.758] [31552] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:10:20.758] [31551] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:10:20.758] [31551] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:10:20.758] [31551] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:10:20.758] [31551] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:10:20.758] [31550] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:10:20.758] [31552] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:10:20.758] [31550] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:10:20.758] [31550] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.359684 ms
+[2026-12-03 17:10:20.758] [31550] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.374332 ms
+[2026-12-03 17:12:08.489] [32342] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:12:08.489] [32342] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:12:08.519] [32342] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:12:08.531] [32342] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:12:08.531] [32342] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:12:08.531] [32342] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:12:08.538] [32342] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:12:08.539] [32342] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:12:08.539] [32342] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:12:08.561] [32342] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 29.227259 milliseconds
+[2026-12-03 17:12:08.561] [32342] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 29.483184 milliseconds
+[2026-12-03 17:12:08.697] [32367] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.203147 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:12:08.697] [32367] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.272092 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:12:08.697] [32367] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:12:08.697] [32367] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:12:08.697] [32367] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:12:08.697] [32367] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:12:08.698] [32367] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:12:08.698] [32367] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:12:08.698] [32367] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:12:08.698] [32367] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:12:08.698] [32367] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:13:31.955] [32368] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:13:31.955] [32368] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:13:31.955] [32369] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:13:31.955] [32368] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:13:31.955] [32368] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:13:31.955] [32367] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:13:31.955] [32369] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:13:31.955] [32367] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:13:31.956] [32367] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.355109 ms
+[2026-12-03 17:13:31.956] [32367] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.36935 ms
+[2026-12-03 17:21:34.005] [33757] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:21:34.005] [33757] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:21:34.029] [33757] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:21:34.041] [33757] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:21:34.041] [33757] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:21:34.041] [33757] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:21:34.047] [33757] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:21:34.047] [33757] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:21:34.047] [33757] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:21:34.065] [33757] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 23.061349 milliseconds
+[2026-12-03 17:21:34.065] [33757] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 23.272053 milliseconds
+[2026-12-03 17:21:34.199] [33779] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.214943 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:21:34.199] [33779] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.25024 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:21:34.200] [33779] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:21:34.200] [33779] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:21:34.200] [33779] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:21:34.200] [33779] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:21:34.200] [33779] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:21:34.200] [33779] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:21:34.201] [33779] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:21:34.201] [33779] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:21:34.201] [33779] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:21:41.434] [33781] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:21:41.435] [33780] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:21:41.436] [33780] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:21:41.437] [33780] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:21:41.438] [33779] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:21:41.438] [33781] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:21:41.438] [33779] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:21:41.439] [33779] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.426016 ms
+[2026-12-03 17:21:41.439] [33779] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.846552 ms
+[2026-12-03 17:24:14.245] [34080] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:24:14.245] [34080] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:24:14.272] [34080] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:24:14.284] [34080] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:24:14.284] [34080] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:24:14.284] [34080] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:24:14.292] [34080] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:24:14.292] [34080] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:24:14.292] [34080] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:24:14.311] [34080] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 24.488381 milliseconds
+[2026-12-03 17:24:14.311] [34080] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 24.729509 milliseconds
+[2026-12-03 17:24:14.446] [34106] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.213332 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:24:14.446] [34106] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.261888 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:24:14.447] [34106] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:24:31.167] [34108] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:24:31.167] [34107] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:24:31.167] [34107] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:24:31.167] [34107] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:24:31.168] [34106] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:24:31.168] [34108] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:24:31.168] [34106] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:24:31.170] [34106] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 2.559063 ms
+[2026-12-03 17:24:31.170] [34106] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 2.606415 ms
+[2026-12-03 17:25:51.104] [34337] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:25:51.104] [34337] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:25:51.130] [34337] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:25:51.142] [34337] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:25:51.142] [34337] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:25:51.142] [34337] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:25:51.149] [34337] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:25:51.149] [34337] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:25:51.149] [34337] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:25:51.166] [34337] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 23.693069 milliseconds
+[2026-12-03 17:25:51.166] [34337] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 23.896828 milliseconds
+[2026-12-03 17:25:51.301] [34357] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.275628 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:25:51.301] [34357] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.307462 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:25:51.301] [34357] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:25:51.302] [34357] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:26:03.195] [34359] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:26:03.195] [34358] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:26:03.195] [34358] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:26:03.196] [34358] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:26:03.196] [34357] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:26:03.197] [34359] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:26:03.197] [34357] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:26:03.197] [34357] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.567646 ms
+[2026-12-03 17:26:03.197] [34357] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.591405 ms
+[2026-12-03 17:32:33.077] [4652] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:32:33.077] [4652] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:32:33.115] [4652] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:32:33.127] [4652] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:32:33.127] [4652] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:32:33.127] [4652] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:32:33.134] [4652] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:32:33.135] [4652] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:32:33.135] [4652] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:32:33.156] [4652] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.396693 milliseconds
+[2026-12-03 17:32:33.156] [4652] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 29.058654 milliseconds
+[2026-12-03 17:32:33.311] [4719] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.256795 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:32:33.311] [4719] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.382203 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:32:33.311] [4719] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:32:33.311] [4719] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:32:33.311] [4719] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:32:33.311] [4719] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:32:33.313] [4719] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:32:33.313] [4719] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:32:33.315] [4719] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:32:33.315] [4719] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:32:33.315] [4719] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:33:44.076] [4720] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:33:44.076] [4720] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:33:44.076] [4721] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:33:44.076] [4720] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:33:44.076] [4720] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:33:44.077] [4719] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:33:44.077] [4721] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:33:44.077] [4719] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:33:44.077] [4719] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.35599 ms
+[2026-12-03 17:33:44.077] [4719] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.370546 ms
+[2026-12-03 17:35:48.019] [6171] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:35:48.019] [6171] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:35:48.048] [6171] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:35:48.060] [6171] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:35:48.061] [6171] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:35:48.061] [6171] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:35:48.066] [6171] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:35:48.066] [6171] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:35:48.066] [6171] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:35:48.086] [6171] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 25.245133 milliseconds
+[2026-12-03 17:35:48.086] [6171] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 25.45291 milliseconds
+[2026-12-03 17:35:48.219] [6194] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.214888 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:35:48.219] [6194] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.289294 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:35:48.220] [6194] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:35:48.220] [6194] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:35:48.220] [6194] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:35:48.220] [6194] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:35:48.220] [6194] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:35:48.220] [6194] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:35:48.221] [6194] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:35:48.221] [6194] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:35:48.221] [6194] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:36:45.491] [6196] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:36:45.491] [6195] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:36:45.491] [6195] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:36:45.491] [6195] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:36:45.491] [6195] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:36:45.491] [6194] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:36:45.491] [6196] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:36:45.491] [6194] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:36:45.492] [6194] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.353314 ms
+[2026-12-03 17:36:45.492] [6194] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.366832 ms
+[2026-12-03 17:40:02.769] [6578] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:40:02.770] [6578] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:40:02.796] [6578] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:40:02.809] [6578] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:40:02.809] [6578] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:40:02.809] [6578] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:40:02.815] [6578] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:40:02.815] [6578] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:40:02.815] [6578] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:40:02.835] [6578] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 25.374937 milliseconds
+[2026-12-03 17:40:02.835] [6578] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 25.6014 milliseconds
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.219648 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.29174 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:40:02.968] [6604] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:40:02.969] [6604] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:40:02.969] [6604] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:40:02.969] [6604] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:40:10.997] [6606] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:40:10.997] [6605] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:40:10.997] [6605] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:40:10.997] [6605] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:40:10.998] [6605] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:40:10.998] [6604] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:40:10.998] [6606] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:40:10.998] [6604] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:40:10.998] [6604] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.357925 ms
+[2026-12-03 17:40:10.998] [6604] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.371406 ms
+[2026-12-03 17:40:56.887] [6696] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:40:56.887] [6696] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:40:56.917] [6696] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:40:56.930] [6696] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:40:56.930] [6696] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:40:56.931] [6696] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:40:56.936] [6696] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:40:56.936] [6696] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:40:56.936] [6696] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:40:56.955] [6696] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 23.642799 milliseconds
+[2026-12-03 17:40:56.955] [6696] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 23.889428 milliseconds
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.213018 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.260426 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:40:57.088] [6722] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:40:57.089] [6722] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:40:57.089] [6722] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:40:57.089] [6722] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:41:39.098] [6724] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:41:39.098] [6723] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:41:39.098] [6723] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:41:39.098] [6723] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:41:39.098] [6723] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:41:39.098] [6722] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:41:39.098] [6724] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:41:39.098] [6722] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:41:39.099] [6722] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.360795 ms
+[2026-12-03 17:41:39.099] [6722] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.37398 ms
+[2026-12-03 17:44:16.335] [7050] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:44:16.335] [7050] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:44:16.362] [7050] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:44:16.375] [7050] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:44:16.375] [7050] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:44:16.375] [7050] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:44:16.380] [7050] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:44:16.380] [7050] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:44:16.380] [7050] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:44:16.400] [7050] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 24.720135 milliseconds
+[2026-12-03 17:44:16.400] [7050] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 24.985967 milliseconds
+[2026-12-03 17:44:16.537] [7070] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.200851 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:44:16.537] [7070] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.256481 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:44:16.537] [7070] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:44:16.538] [7070] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:47:46.540] [7072] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:47:46.540] [7071] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:47:46.540] [7071] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:47:46.540] [7071] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:47:46.540] [7071] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:47:46.540] [7070] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:47:46.540] [7072] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:47:46.540] [7070] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:47:46.540] [7070] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.48372 ms
+[2026-12-03 17:47:46.540] [7070] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.499553 ms
+[2026-12-03 17:49:26.859] [7428] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:49:26.859] [7428] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:49:26.886] [7428] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:49:26.899] [7428] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:49:26.899] [7428] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:49:26.899] [7428] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:49:26.904] [7428] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:49:26.904] [7428] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:49:26.904] [7428] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:49:26.921] [7428] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 21.770472 milliseconds
+[2026-12-03 17:49:26.921] [7428] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 21.971434 milliseconds
+[2026-12-03 17:49:27.055] [7449] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.258129 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:49:27.055] [7449] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.334925 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:49:27.055] [7449] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:49:27.055] [7449] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:49:27.055] [7449] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:49:27.055] [7449] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:49:27.056] [7449] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:49:27.056] [7449] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:49:27.056] [7449] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:49:27.056] [7449] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:49:27.056] [7449] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:50:25.632] [7451] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 17:50:25.632] [7450] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 17:50:25.633] [7450] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 17:50:25.633] [7450] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 17:50:25.633] [7450] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:50:25.633] [7449] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:50:25.633] [7451] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 17:50:25.633] [7449] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 17:50:25.633] [7449] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.353332 ms
+[2026-12-03 17:50:25.633] [7449] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.367536 ms
+[2026-12-03 17:50:49.143] [7599] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:50:49.143] [7599] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 17:50:49.172] [7599] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 17:50:49.185] [7599] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 17:50:49.185] [7599] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 17:50:49.185] [7599] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 17:50:49.194] [7599] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 17:50:49.194] [7599] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 17:50:49.194] [7599] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 17:50:49.214] [7599] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 28.791288 milliseconds
+[2026-12-03 17:50:49.214] [7599] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 29.016324 milliseconds
+[2026-12-03 17:50:49.349] [7622] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.18661 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:50:49.349] [7622] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.211222 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 17:50:49.349] [7622] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 17:50:49.349] [7622] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 17:50:49.349] [7622] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 17:50:49.349] [7622] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 17:50:49.350] [7622] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 17:50:49.350] [7622] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 17:50:49.350] [7622] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 17:50:49.350] [7622] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 17:50:49.350] [7622] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:05:52.091] [7624] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 18:05:52.091] [7623] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 18:05:52.091] [7623] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 18:05:52.091] [7623] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 18:05:52.091] [7623] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:05:52.091] [7622] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:05:52.091] [7624] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:05:52.091] [7622] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:05:52.092] [7622] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.36748 ms
+[2026-12-03 18:05:52.092] [7622] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.380942 ms
+[2026-12-03 18:06:49.886] [8326] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 18:06:49.886] [8326] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 18:06:49.916] [8326] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 18:06:49.929] [8326] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 18:06:49.929] [8326] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 18:06:49.929] [8326] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 18:06:49.935] [8326] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 18:06:49.935] [8326] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 18:06:49.935] [8326] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 18:06:49.955] [8326] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 25.034085 milliseconds
+[2026-12-03 18:06:49.955] [8326] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 25.687784 milliseconds
+[2026-12-03 18:06:50.088] [8348] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.238666 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 18:06:50.088] [8348] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.282072 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 18:06:50.088] [8348] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 18:06:50.088] [8348] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 18:06:50.088] [8348] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 18:06:50.088] [8348] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 18:06:50.089] [8348] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 18:06:50.089] [8348] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 18:06:50.089] [8348] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:06:50.089] [8348] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 18:06:50.089] [8348] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:39:26.889] [8349] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 18:39:26.890] [8349] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 18:39:26.890] [8349] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 18:39:26.890] [8350] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 18:39:26.890] [8349] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:39:26.890] [8348] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:39:26.890] [8350] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:39:26.890] [8348] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:39:26.890] [8348] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.361479 ms
+[2026-12-03 18:39:26.890] [8348] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.375127 ms
+[2026-12-03 18:49:37.520] [10626] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 18:49:37.520] [10626] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 18:49:37.551] [10626] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 18:49:37.564] [10626] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 18:49:37.564] [10626] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 18:49:37.564] [10626] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 18:49:37.570] [10626] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 18:49:37.570] [10626] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 18:49:37.570] [10626] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 18:49:37.591] [10626] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 26.053494 milliseconds
+[2026-12-03 18:49:37.591] [10626] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 26.350565 milliseconds
+[2026-12-03 18:49:37.724] [10645] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.224313 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 18:49:37.724] [10645] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.274313 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 18:49:37.725] [10645] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:54:47.357] [10647] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 18:54:47.357] [10646] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 18:54:47.357] [10646] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 18:54:47.357] [10646] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 18:54:47.357] [10646] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:54:47.357] [10645] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:54:47.357] [10647] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:54:47.357] [10645] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:54:47.357] [10645] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.382534 ms
+[2026-12-03 18:54:47.357] [10645] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.401109 ms
+[2026-12-03 18:58:37.782] [11644] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 18:58:37.783] [11644] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 18:58:37.820] [11644] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 18:58:37.832] [11644] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 18:58:37.832] [11644] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 18:58:37.832] [11644] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 18:58:37.838] [11644] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 18:58:37.838] [11644] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 18:58:37.838] [11644] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 18:58:37.860] [11644] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 27.898999 milliseconds
+[2026-12-03 18:58:37.861] [11644] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 28.143165 milliseconds
+[2026-12-03 18:58:38.000] [11668] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.247332 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 18:58:38.000] [11668] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.305869 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 18:58:38.000] [11668] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 18:58:38.000] [11668] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 18:58:38.000] [11668] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 18:58:38.000] [11668] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 18:58:38.001] [11668] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 18:58:38.001] [11668] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 18:58:38.001] [11668] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:58:38.001] [11668] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 18:58:38.001] [11668] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 18:59:17.816] [11669] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 18:59:17.816] [11669] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 18:59:17.816] [11669] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 18:59:17.817] [11670] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 18:59:17.817] [11669] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:59:17.817] [11668] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:59:17.818] [11670] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 18:59:17.818] [11668] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 18:59:17.819] [11668] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.999845 ms
+[2026-12-03 18:59:17.819] [11668] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 1.041123 ms
+[2026-12-03 19:09:28.330] [12790] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 19:09:28.330] [12790] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 19:09:28.359] [12790] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 19:09:28.371] [12790] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 19:09:28.371] [12790] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 19:09:28.371] [12790] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 19:09:28.377] [12790] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 19:09:28.377] [12790] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 19:09:28.377] [12790] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 19:09:28.412] [12790] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 40.745565 milliseconds
+[2026-12-03 19:09:28.412] [12790] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 40.966378 milliseconds
+[2026-12-03 19:09:28.547] [12813] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.258647 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 19:09:28.548] [12813] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.338498 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 19:09:28.548] [12813] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 19:09:28.548] [12813] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 19:09:28.548] [12813] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 19:09:28.548] [12813] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 19:09:28.549] [12813] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 19:09:28.549] [12813] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 19:09:28.549] [12813] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 19:09:28.549] [12813] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 19:09:28.549] [12813] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 19:17:04.965] [12815] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 19:17:04.965] [12814] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 19:17:04.965] [12814] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 19:17:04.965] [12814] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 19:17:04.965] [12814] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 19:17:04.965] [12813] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 19:17:04.965] [12815] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 19:17:04.965] [12813] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 19:17:04.965] [12813] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.359831 ms
+[2026-12-03 19:17:04.965] [12813] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.371924 ms
+[2026-12-03 19:17:53.517] [13999] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 19:17:53.518] [13999] [HailoRT] [info] [hef.cpp:1993] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: best
+[2026-12-03 19:17:53.548] [13999] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 19:17:53.560] [13999] [HailoRT] [info] [device.cpp:57] [Device] OS Version: Linux 7.0.0-1024-raspi #24-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 17:46:38 UTC 2026 aarch64
+[2026-12-03 19:17:53.560] [13999] [HailoRT] [info] [control.cpp:176] [identify] firmware_version is: 4.24.0
+[2026-12-03 19:17:53.560] [13999] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 19:17:53.566] [13999] [HailoRT] [info] [buffer_requirements.cpp:198] [find_initial_desc_page_size] Using non-default initial_desc_page_size of 64, due to a small transfer size (8)
+[2026-12-03 19:17:53.566] [13999] [HailoRT] [info] [internal_buffer_manager.cpp:75] [print_execution_results] Default Internal buffer planner failed to meet requirements
+[2026-12-03 19:17:53.566] [13999] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 19:17:53.587] [13999] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 26.86247 milliseconds
+[2026-12-03 19:17:53.587] [13999] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 27.079191 milliseconds
+[2026-12-03 19:17:53.723] [14017] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.294572 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 19:17:53.723] [14017] [HailoRT] [info] [core_op.cpp:155] [activate] Activating best took 0.356183 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 19:17:53.724] [14017] [HailoRT] [info] [edge_elements.cpp:52] [create] Created (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800)
+[2026-12-03 19:17:53.724] [14017] [HailoRT] [info] [vstream.cpp:754] [InputVStreamImpl] Creating best/input_layer1...
+[2026-12-03 19:17:53.724] [14017] [HailoRT] [info] [vstream_builder.cpp:102] [create_inputs] Input pipeline 'best/input_layer1': (HwWriteEl15best/input_layer1 | hw_frame_size: 1228800) >> HW
+[2026-12-03 19:17:53.724] [14017] [HailoRT] [info] [edge_elements.cpp:287] [create] Created (HwReadEl12best/softmax2 | hw_frame_size: 8)
+[2026-12-03 19:17:53.724] [14017] [HailoRT] [info] [queue_elements.cpp:657] [create] Created (PullQEl_hw_read12best/softmax2)
+[2026-12-03 19:17:53.724] [14017] [HailoRT] [info] [filter_elements.cpp:372] [create] Created (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1)
+[2026-12-03 19:17:53.726] [14017] [HailoRT] [info] [queue_elements.cpp:800] [create] Created (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 19:17:53.726] [14017] [HailoRT] [info] [vstream.cpp:1114] [OutputVStreamImpl] Creating best/softmax2...
+[2026-12-03 19:17:53.727] [14017] [HailoRT] [info] [vstream_builder.cpp:220] [create_outputs] Output pipeline 'best/softmax2': HW >> (HwReadEl12best/softmax2 | hw_frame_size: 8) >> (PullQEl_hw_read12best/softmax2) >> (PostInferEl12best/softmax2 | Quantization - src_type: UINT8, dst_type FLOAT32, limvals_min: 0, limvals_max: 1) >> (UserBuffQEl12best/softmax2 | timeout: 10s)
+[2026-12-03 19:20:04.374] [14019] [HailoRT] [info] [queue_elements.cpp:855] [run_in_thread] Shutdown event was signaled in dequeue of UserBuffQEl12best/softmax2!
+[2026-12-03 19:20:04.374] [14018] [HailoRT] [info] [vdevice_native_stream.cpp:331] [read_impl] Failed read from stream HAILO_STREAM_ABORT(63) (device: 0001:01:00.0)
+[2026-12-03 19:20:04.374] [14018] [HailoRT] [info] [edge_elements.cpp:396] [run_pull] Reading from stream was aborted!
+[2026-12-03 19:20:04.374] [14018] [HailoRT] [info] [queue_elements.cpp:738] [run_in_thread] run_pull of queue element PullQEl_hw_read12best/softmax2 was aborted!
+[2026-12-03 19:20:04.374] [14018] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element PullQEl_hw_read12best/softmax2 is not running anymore, exiting..
+[2026-12-03 19:20:04.374] [14017] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element PullQEl_hw_read12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 19:20:04.374] [14019] [HailoRT] [info] [queue_elements.cpp:68] [operator()] Thread in element UserBuffQEl12best/softmax2 is not running anymore, exiting..
+[2026-12-03 19:20:04.374] [14017] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element UserBuffQEl12best/softmax2 has 0 frames in his Queue on destruction
+[2026-12-03 19:20:04.375] [14017] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.345702 ms
+[2026-12-03 19:20:04.375] [14017] [HailoRT] [info] [core_op.cpp:185] [deactivate] Deactivating took 0.357683 ms

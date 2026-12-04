@@ -1,0 +1,10 @@
+# Conservative NumPy ABI for existing HailoRT Python 3.12 bindings.
+numpy==1.26.4
+# GUI-enabled OpenCV; 4.12+ wheels require NumPy 2 on Python 3.12.
+opencv-python==4.11.0.86
+lgpio
+# HailoRT is supplied by the installed native runtime or matching ARM64 wheel.
+# Dashboard versions validated with Python 3.12.
+streamlit==1.67.0
+pandas==2.3.3
+pyarrow==20.0.0

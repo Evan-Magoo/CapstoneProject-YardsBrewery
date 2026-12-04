@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module can_inspector</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">can_inspector</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/mnt/data/combined_ai_update/can_inspector.py">/mnt/data/combined_ai_update/can_inspector.py</a></td></tr></table>
+    <p><span class="code">Yards&nbsp;Brewery&nbsp;six-class&nbsp;can&nbsp;inspection&nbsp;station&nbsp;for&nbsp;Raspberry&nbsp;Pi&nbsp;5.<br>
+&nbsp;<br>
+The&nbsp;station&nbsp;captures&nbsp;camera&nbsp;frames,&nbsp;tracks&nbsp;can&nbsp;rims,&nbsp;runs&nbsp;grayscale&nbsp;Hailo-8<br>
+classification,&nbsp;and&nbsp;publishes&nbsp;inspection&nbsp;results&nbsp;to&nbsp;SQLite&nbsp;and&nbsp;Streamlit.<br>
+The&nbsp;OpenCV&nbsp;touchscreen&nbsp;provides&nbsp;persistent&nbsp;inspection&nbsp;thresholds&nbsp;and&nbsp;camera<br>
+height&nbsp;controls.&nbsp;AI&nbsp;grading&nbsp;combines&nbsp;the&nbsp;four&nbsp;defect&nbsp;scores&nbsp;and&nbsp;compares<br>
+them&nbsp;against&nbsp;adjustable&nbsp;defect,&nbsp;good-can&nbsp;and&nbsp;empty-frame&nbsp;thresholds.<br>
+Uncertain&nbsp;decisions&nbsp;remain&nbsp;review&nbsp;failures.&nbsp;GPIO&nbsp;stack&nbsp;lights&nbsp;and&nbsp;UDP&nbsp;rejection&nbsp;requests&nbsp;are&nbsp;managed<br>
+by&nbsp;the&nbsp;running&nbsp;station.<br>
+&nbsp;<br>
+Importing&nbsp;this&nbsp;module&nbsp;does&nbsp;not&nbsp;initialize&nbsp;hardware,&nbsp;start&nbsp;threads,&nbsp;or&nbsp;write<br>
+settings.&nbsp;Run&nbsp;<a href="#-main">main</a>()&nbsp;or&nbsp;execute&nbsp;this&nbsp;file&nbsp;to&nbsp;start&nbsp;the&nbsp;station.&nbsp;For&nbsp;a&nbsp;camera<br>
+throughput&nbsp;diagnostic,&nbsp;execute&nbsp;with&nbsp;--camera-test.&nbsp;Use&nbsp;the&nbsp;project&nbsp;launcher<br>
+for&nbsp;normal&nbsp;operation,&nbsp;including&nbsp;the&nbsp;Streamlit&nbsp;dashboard.<br>
+&nbsp;<br>
+Documentation:&nbsp;python&nbsp;-m&nbsp;pydoc&nbsp;can_inspector</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="csv.html">csv</a><br>
+<a href="ctypes.html">ctypes</a><br>
+<a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+<a href="re.html">re</a><br>
+<a href="socket.html">socket</a><br>
+</td><td class="multicolumn"><a href="subprocess.html">subprocess</a><br>
+<a href="sys.html">sys</a><br>
+<a href="threading.html">threading</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-adjust_setting"><strong>adjust_setting</strong></a>(key, direction)</dt><dd><span class="code">Apply&nbsp;one&nbsp;bounded&nbsp;adjustment&nbsp;to&nbsp;an&nbsp;inspection&nbsp;setting&nbsp;and&nbsp;persist&nbsp;it.</span></dd></dl>
+ <dl><dt><a name="-all_off"><strong>all_off</strong></a>()</dt><dd><span class="code">Switch&nbsp;off&nbsp;the&nbsp;claimed&nbsp;stack-light&nbsp;outputs.</span></dd></dl>
+ <dl><dt><a name="-associate_cans"><strong>associate_cans</strong></a>(tracks, detections, timestamp, max_distance)</dt><dd><span class="code">Associate&nbsp;detected&nbsp;can&nbsp;centers&nbsp;with&nbsp;existing&nbsp;tracks.</span></dd></dl>
+ <dl><dt><a name="-camera_worker"><strong>camera_worker</strong></a>(cap)</dt><dd><span class="code">Never&nbsp;block&nbsp;camera&nbsp;capture&nbsp;on&nbsp;vision&nbsp;processing.<br>
+&nbsp;<br>
+When&nbsp;vision&nbsp;is&nbsp;slower&nbsp;than&nbsp;capture,&nbsp;remove&nbsp;the&nbsp;OLDEST&nbsp;queued&nbsp;frame.&nbsp;This<br>
+avoids&nbsp;multi-second&nbsp;latency&nbsp;but&nbsp;means&nbsp;overload&nbsp;can&nbsp;miss&nbsp;fast&nbsp;cans.&nbsp;Counters<br>
+and&nbsp;warnings&nbsp;make&nbsp;that&nbsp;tradeoff&nbsp;visible;&nbsp;real&nbsp;lossless&nbsp;operation&nbsp;requires<br>
+vision&nbsp;FPS&nbsp;&gt;=&nbsp;delivered&nbsp;camera&nbsp;FPS&nbsp;(or&nbsp;a&nbsp;sensor&nbsp;trigger).</span></dd></dl>
+ <dl><dt><a name="-capture_metadata"><strong>capture_metadata</strong></a>(track, target_y)</dt><dd><span class="code">Collect&nbsp;capture-quality&nbsp;metadata&nbsp;for&nbsp;the&nbsp;selected&nbsp;track.</span></dd></dl>
+ <dl><dt><a name="-compact_label"><strong>compact_label</strong></a>(img, text, x, y, scale=0.48, color=(175, 180, 200), thickness=1)</dt><dd><span class="code">Draw&nbsp;a&nbsp;compact&nbsp;display&nbsp;label.</span></dd></dl>
+ <dl><dt><a name="-compact_value"><strong>compact_value</strong></a>(img, text, x, y, max_width, scale=0.65, color=(240, 240, 250))</dt><dd><span class="code">Draw&nbsp;a&nbsp;compact&nbsp;metric&nbsp;value&nbsp;within&nbsp;the&nbsp;available&nbsp;width.</span></dd></dl>
+ <dl><dt><a name="-confidence_decision"><strong>confidence_decision</strong></a>(probs)</dt><dd><span class="code">Group&nbsp;six&nbsp;normalized&nbsp;scores&nbsp;into&nbsp;defect,&nbsp;good&nbsp;and&nbsp;empty&nbsp;decisions.<br>
+&nbsp;<br>
+Return&nbsp;(selected&nbsp;class&nbsp;index,&nbsp;selected&nbsp;class&nbsp;percent,&nbsp;combined&nbsp;defect<br>
+percent,&nbsp;review&nbsp;flag).&nbsp;A&nbsp;confident&nbsp;empty&nbsp;capture&nbsp;takes&nbsp;precedence,&nbsp;then<br>
+combined&nbsp;defects,&nbsp;then&nbsp;good&nbsp;cans.&nbsp;Defects&nbsp;use&nbsp;the&nbsp;highest-scoring&nbsp;defect<br>
+class&nbsp;as&nbsp;their&nbsp;reason.&nbsp;The&nbsp;class&nbsp;score&nbsp;is&nbsp;retained&nbsp;for&nbsp;database&nbsp;compatibility.<br>
+Uncertain&nbsp;results&nbsp;remain&nbsp;review&nbsp;failures,&nbsp;not&nbsp;automatically&nbsp;accepted&nbsp;cans.<br>
+Thresholds&nbsp;are&nbsp;experimental&nbsp;and&nbsp;require&nbsp;production&nbsp;validation.</span></dd></dl>
+ <dl><dt><a name="-configure_display"><strong>configure_display</strong></a>()</dt><dd><span class="code">Detect&nbsp;display&nbsp;geometry&nbsp;and&nbsp;select&nbsp;the&nbsp;compact&nbsp;panel&nbsp;dimensions.</span></dd></dl>
+ <dl><dt><a name="-configure_runtime_arguments"><strong>configure_runtime_arguments</strong></a>()</dt><dd><span class="code">Read&nbsp;station&nbsp;command-line&nbsp;options&nbsp;only&nbsp;when&nbsp;executing&nbsp;the&nbsp;application.</span></dd></dl>
+ <dl><dt><a name="-dashboard_preview_worker"><strong>dashboard_preview_worker</strong></a>()</dt><dd><span class="code">One&nbsp;JPEG&nbsp;per&nbsp;second&nbsp;from&nbsp;the&nbsp;existing&nbsp;camera;&nbsp;never&nbsp;opens&nbsp;another&nbsp;camera.</span></dd></dl>
+ <dl><dt><a name="-db_writer"><strong>db_writer</strong></a>()</dt><dd><span class="code">Persist&nbsp;decisions,&nbsp;session&nbsp;status&nbsp;and&nbsp;latest&nbsp;thumbnails&nbsp;off&nbsp;the&nbsp;vision&nbsp;thread.</span></dd></dl>
+ <dl><dt><a name="-detect_dual_rims"><strong>detect_dual_rims</strong></a>(contours, scale)</dt><dd><span class="code">Return&nbsp;one&nbsp;detection&nbsp;per&nbsp;can,&nbsp;pairing&nbsp;independently&nbsp;detected&nbsp;rims.<br>
+&nbsp;<br>
+Find&nbsp;contours&nbsp;at&nbsp;all&nbsp;hierarchy&nbsp;levels;&nbsp;RETR_EXTERNAL&nbsp;hides&nbsp;the&nbsp;inner&nbsp;edge.<br>
+A&nbsp;pair&nbsp;is&nbsp;permitted&nbsp;only&nbsp;when&nbsp;centers&nbsp;are&nbsp;close&nbsp;and&nbsp;the&nbsp;outer&nbsp;is&nbsp;larger.<br>
+Neither&nbsp;rim&nbsp;is&nbsp;required&nbsp;to&nbsp;be&nbsp;perfectly&nbsp;circular.&nbsp;A&nbsp;single&nbsp;inner&nbsp;rim&nbsp;can<br>
+continue&nbsp;tracking/counting,&nbsp;but&nbsp;is&nbsp;never&nbsp;a&nbsp;qualified&nbsp;centered&nbsp;photo.</span></dd></dl>
+ <dl><dt><a name="-detect_screen_size"><strong>detect_screen_size</strong></a>()</dt><dd><span class="code">Read&nbsp;Linux&nbsp;desktop&nbsp;resolution;&nbsp;--screen&nbsp;WIDTHxHEIGHT&nbsp;overrides&nbsp;detection.</span></dd></dl>
+ <dl><dt><a name="-discover_camera_modes"><strong>discover_camera_modes</strong></a>(device='/dev/video0')</dt><dd><span class="code">List&nbsp;advertised&nbsp;selected-format&nbsp;camera&nbsp;modes&nbsp;(width,&nbsp;height,&nbsp;maximum&nbsp;FPS).</span></dd></dl>
+ <dl><dt><a name="-draw_compact_panel"><strong>draw_compact_panel</strong></a>(
+    base,
+    st,
+    thumb,
+    camera_fps,
+    vision_fps,
+    display_fps,
+    active_count
+)</dt><dd><span class="code">Draw&nbsp;live&nbsp;metrics&nbsp;over&nbsp;the&nbsp;compact&nbsp;panel&nbsp;background.</span></dd></dl>
+ <dl><dt><a name="-draw_hmi_panel"><strong>draw_hmi_panel</strong></a>(
+    base,
+    st,
+    thumb,
+    camera_fps,
+    vision_fps,
+    display_fps,
+    active_count
+)</dt><dd><span class="code">Render&nbsp;the&nbsp;active&nbsp;touchscreen&nbsp;tab&nbsp;and&nbsp;any&nbsp;temporary&nbsp;notice.</span></dd></dl>
+ <dl><dt><a name="-draw_motor_panel"><strong>draw_motor_panel</strong></a>()</dt><dd><span class="code">Render&nbsp;the&nbsp;camera-height&nbsp;control&nbsp;panel&nbsp;and&nbsp;current&nbsp;motor&nbsp;status.</span></dd></dl>
+ <dl><dt><a name="-draw_panel"><strong>draw_panel</strong></a>(base, st, thumb, camera_fps, vision_fps, display_fps, active_count)</dt><dd><span class="code">Draw&nbsp;the&nbsp;full-size&nbsp;inspection&nbsp;metrics&nbsp;panel.</span></dd></dl>
+ <dl><dt><a name="-draw_settings_panel"><strong>draw_settings_panel</strong></a>()</dt><dd><span class="code">Render&nbsp;the&nbsp;currently&nbsp;selected&nbsp;inspection&nbsp;settings&nbsp;category.</span></dd></dl>
+ <dl><dt><a name="-draw_tab_bar"><strong>draw_tab_bar</strong></a>(panel)</dt><dd><span class="code">Draw&nbsp;the&nbsp;inspection,&nbsp;settings&nbsp;and&nbsp;camera&nbsp;navigation&nbsp;tabs.</span></dd></dl>
+ <dl><dt><a name="-draw_touch_inspection"><strong>draw_touch_inspection</strong></a>(st, camera_fps, vision_fps, display_fps, active_count)</dt><dd><span class="code">Render&nbsp;production&nbsp;counters&nbsp;and&nbsp;inspection&nbsp;status&nbsp;for&nbsp;the&nbsp;touchscreen.</span></dd></dl>
+ <dl><dt><a name="-format_setting_value"><strong>format_setting_value</strong></a>(key, value)</dt><dd><span class="code">Format&nbsp;an&nbsp;inspection&nbsp;setting&nbsp;for&nbsp;display.</span></dd></dl>
+ <dl><dt><a name="-get_desktop_path"><strong>get_desktop_path</strong></a>()</dt><dd><span class="code">Resolve&nbsp;the&nbsp;real&nbsp;Windows&nbsp;Desktop,&nbsp;including&nbsp;OneDrive&nbsp;redirection.</span></dd></dl>
+ <dl><dt><a name="-get_probabilities"><strong>get_probabilities</strong></a>(raw)</dt><dd><span class="code">Convert&nbsp;six&nbsp;finite&nbsp;classifier&nbsp;outputs&nbsp;to&nbsp;normalized&nbsp;scores.</span></dd></dl>
+ <dl><dt><a name="-hit"><strong>hit</strong></a>(rect, x, y)</dt><dd><span class="code">Return&nbsp;whether&nbsp;a&nbsp;point&nbsp;lies&nbsp;inside&nbsp;a&nbsp;rectangular&nbsp;touch&nbsp;target.</span></dd></dl>
+ <dl><dt><a name="-indicate"><strong>indicate</strong></a>(pin)</dt><dd><span class="code">Set&nbsp;the&nbsp;active-low&nbsp;stack&nbsp;light;&nbsp;red&nbsp;faults&nbsp;take&nbsp;priority&nbsp;until&nbsp;shutdown.</span></dd></dl>
+ <dl><dt><a name="-inference_worker"><strong>inference_worker</strong></a>(group, input_params, output_params, input_info, output_info)</dt><dd><span class="code">Consume&nbsp;queued&nbsp;crops&nbsp;and&nbsp;run&nbsp;grayscale&nbsp;Hailo&nbsp;inference.</span></dd></dl>
+ <dl><dt><a name="-initialize_runtime"><strong>initialize_runtime</strong></a>()</dt><dd><span class="code">Load&nbsp;station&nbsp;dependencies,&nbsp;restore&nbsp;settings&nbsp;and&nbsp;claim&nbsp;stack-light&nbsp;GPIOs.<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;deliberately&nbsp;separate&nbsp;from&nbsp;importing&nbsp;the&nbsp;module&nbsp;for&nbsp;documentation.<br>
+Outputs&nbsp;are&nbsp;claimed&nbsp;in&nbsp;their&nbsp;inactive&nbsp;state.&nbsp;Startup&nbsp;failure&nbsp;releases&nbsp;any<br>
+resources&nbsp;acquired&nbsp;so&nbsp;far.</span></dd></dl>
+ <dl><dt><a name="-keep_latest"><strong>keep_latest</strong></a>(queue, item)</dt><dd><span class="code">Insert&nbsp;an&nbsp;item&nbsp;into&nbsp;a&nbsp;bounded&nbsp;queue,&nbsp;replacing&nbsp;the&nbsp;oldest&nbsp;if&nbsp;necessary.</span></dd></dl>
+ <dl><dt><a name="-log_can"><strong>log_can</strong></a>(
+    can_number,
+    frame_time,
+    verdict,
+    defect_type,
+    roi,
+    circularity,
+    class_name=None,
+    confidence=None,
+    processing_ms=None
+)</dt><dd><span class="code">Queue&nbsp;an&nbsp;inspection&nbsp;record&nbsp;for&nbsp;asynchronous&nbsp;database&nbsp;storage.</span></dd></dl>
+ <dl><dt><a name="-main"><strong>main</strong></a>()</dt><dd><span class="code">Initialize&nbsp;and&nbsp;run&nbsp;a&nbsp;single&nbsp;inspection&nbsp;session,&nbsp;then&nbsp;release&nbsp;resources.</span></dd></dl>
+ <dl><dt><a name="-make_compact_background"><strong>make_compact_background</strong></a>()</dt><dd><span class="code">Create&nbsp;the&nbsp;static&nbsp;background&nbsp;for&nbsp;the&nbsp;compact&nbsp;metrics&nbsp;panel.</span></dd></dl>
+ <dl><dt><a name="-make_panel_background"><strong>make_panel_background</strong></a>()</dt><dd><span class="code">One-time&nbsp;render&nbsp;of&nbsp;static&nbsp;panel&nbsp;borders,&nbsp;section&nbsp;titles&nbsp;and&nbsp;metric&nbsp;boxes.</span></dd></dl>
+ <dl><dt><a name="-model_image_writer"><strong>model_image_writer</strong></a>(session_directory)</dt><dd><span class="code">Single&nbsp;disk-writing&nbsp;thread;&nbsp;saving&nbsp;does&nbsp;not&nbsp;run&nbsp;inside&nbsp;Hailo&nbsp;inference.</span></dd></dl>
+ <dl><dt><a name="-motor_click"><strong>motor_click</strong></a>(x, y)</dt><dd><span class="code">Handle&nbsp;manual&nbsp;motor&nbsp;movement,&nbsp;presets,&nbsp;calibration&nbsp;and&nbsp;motor&nbsp;settings.</span></dd></dl>
+ <dl><dt><a name="-motor_layout"><strong>motor_layout</strong></a>()</dt><dd><span class="code">Calculate&nbsp;touch&nbsp;target&nbsp;rectangles&nbsp;for&nbsp;the&nbsp;camera-height&nbsp;controls.</span></dd></dl>
+ <dl><dt><a name="-on_dashboard_mouse"><strong>on_dashboard_mouse</strong></a>(event, x, y, flags, userdata)</dt><dd><span class="code">Dispatch&nbsp;touchscreen&nbsp;or&nbsp;mouse&nbsp;clicks&nbsp;to&nbsp;the&nbsp;active&nbsp;HMI&nbsp;tab.</span></dd></dl>
+ <dl><dt><a name="-open_configured_camera"><strong>open_configured_camera</strong></a>()</dt><dd><span class="code">Open&nbsp;the&nbsp;V4L2&nbsp;camera&nbsp;and&nbsp;validate&nbsp;the&nbsp;requested&nbsp;capture&nbsp;mode.</span></dd></dl>
+ <dl><dt><a name="-preview_text"><strong>preview_text</strong></a>(canvas, lines, anchor='bottom')</dt><dd><span class="code">Compact&nbsp;readable&nbsp;explanation&nbsp;box,&nbsp;within&nbsp;either&nbsp;1024x600&nbsp;or&nbsp;1080p.</span></dd></dl>
+ <dl><dt><a name="-publish_metrics"><strong>publish_metrics</strong></a>(image_count, pass_count, fail_count)</dt><dd><span class="code">Publish&nbsp;a&nbsp;complete,&nbsp;consistent&nbsp;snapshot&nbsp;for&nbsp;the&nbsp;Streamlit&nbsp;dashboard.</span></dd></dl>
+ <dl><dt><a name="-publish_shared_metrics"><strong>publish_shared_metrics</strong></a>()</dt><dd><span class="code">Read&nbsp;all&nbsp;counters&nbsp;under&nbsp;one&nbsp;lock&nbsp;and&nbsp;publish&nbsp;without&nbsp;holding&nbsp;the&nbsp;lock.</span></dd></dl>
+ <dl><dt><a name="-release_runtime"><strong>release_runtime</strong></a>()</dt><dd><span class="code">Release&nbsp;settings&nbsp;and&nbsp;GPIO&nbsp;resources&nbsp;after&nbsp;station&nbsp;shutdown.</span></dd></dl>
+ <dl><dt><a name="-render_camera"><strong>render_camera</strong></a>(frame, roi_box, circles, display_fps, rim_marks=())</dt><dd><span class="code">Render&nbsp;the&nbsp;current&nbsp;camera&nbsp;frame&nbsp;and&nbsp;detection&nbsp;overlays.</span></dd></dl>
+ <dl><dt><a name="-run_camera_test"><strong>run_camera_test</strong></a>(seconds=6.0)</dt><dd><span class="code">Measure&nbsp;actual&nbsp;cap.read()&nbsp;throughput&nbsp;without&nbsp;Hailo,&nbsp;dashboard&nbsp;or&nbsp;Canny.</span></dd></dl>
+ <dl><dt><a name="-run_station"><strong>run_station</strong></a>()</dt><dd><span class="code">The&nbsp;original&nbsp;<a href="#-main">main</a>().&nbsp;Returns&nbsp;'Normal&nbsp;Exit&nbsp;(Q)'&nbsp;when&nbsp;Q&nbsp;is&nbsp;pressed.</span></dd></dl>
+ <dl><dt><a name="-save_inspection_settings"><strong>save_inspection_settings</strong></a>()</dt><dd><span class="code">Queue&nbsp;the&nbsp;current&nbsp;inspection&nbsp;settings&nbsp;for&nbsp;persistent&nbsp;storage.</span></dd></dl>
+ <dl><dt><a name="-save_session_log"><strong>save_session_log</strong></a>(
+    start_time,
+    end_time,
+    image_count,
+    pass_count,
+    fail_count,
+    exit_status,
+    error_message
+)</dt><dd><span class="code">Write&nbsp;one&nbsp;uniquely&nbsp;named&nbsp;report&nbsp;for&nbsp;this&nbsp;inspection&nbsp;session.</span></dd></dl>
+ <dl><dt><a name="-select_camera_mode"><strong>select_camera_mode</strong></a>()</dt><dd><span class="code">Always&nbsp;keep&nbsp;the&nbsp;requested&nbsp;camera&nbsp;resolution;&nbsp;report&nbsp;selected-format&nbsp;support.</span></dd></dl>
+ <dl><dt><a name="-select_capture_candidate"><strong>select_capture_candidate</strong></a>(track, raw_roi, target_y, roi_side, radius)</dt><dd><span class="code">Only&nbsp;a&nbsp;paired/aligned&nbsp;inner+outer&nbsp;rim&nbsp;qualifies&nbsp;as&nbsp;centered.<br>
+&nbsp;<br>
+The&nbsp;image&nbsp;is&nbsp;NEVER&nbsp;cropped&nbsp;or&nbsp;translated.&nbsp;Keep&nbsp;best&nbsp;observed&nbsp;full&nbsp;900x900<br>
+camera&nbsp;frame&nbsp;as&nbsp;a&nbsp;fallback;&nbsp;flag&nbsp;missing&nbsp;outer/poor&nbsp;alignment&nbsp;in&nbsp;metadata.</span></dd></dl>
+ <dl><dt><a name="-show_ui_notice"><strong>show_ui_notice</strong></a>(message, duration=3.0)</dt><dd><span class="code">Display&nbsp;a&nbsp;temporary&nbsp;message&nbsp;in&nbsp;the&nbsp;touchscreen&nbsp;interface.</span></dd></dl>
+ <dl><dt><a name="-touch_button"><strong>touch_button</strong></a>(panel, rect, text, selected=False, fill=None, scale=0.68)</dt><dd><span class="code">Draw&nbsp;a&nbsp;touchscreen&nbsp;button&nbsp;with&nbsp;optional&nbsp;selected&nbsp;styling.</span></dd></dl>
+ <dl><dt><a name="-touch_layout"><strong>touch_layout</strong></a>()</dt><dd><span class="code">Calculate&nbsp;shared&nbsp;drawing&nbsp;and&nbsp;hit-test&nbsp;rectangles&nbsp;for&nbsp;touchscreen&nbsp;settings.</span></dd></dl>
+ <dl><dt><a name="-touch_text"><strong>touch_text</strong></a>(
+    panel,
+    text,
+    rect,
+    scale=0.68,
+    color=(235, 235, 245),
+    thickness=1,
+    center=True
+)</dt><dd><span class="code">Draw&nbsp;text&nbsp;scaled&nbsp;to&nbsp;fit&nbsp;the&nbsp;given&nbsp;panel&nbsp;rectangle.</span></dd></dl>
+ <dl><dt><a name="-vision_worker"><strong>vision_worker</strong></a>()</dt><dd><span class="code">Owns&nbsp;tracks&nbsp;and&nbsp;counters;&nbsp;never&nbsp;calls&nbsp;imshow/waitKey.</span></dd></dl>
+ <dl><dt><a name="-wall_time"><strong>wall_time</strong></a>(monotonic_ts)</dt><dd><span class="code">Convert&nbsp;a&nbsp;time.monotonic()&nbsp;capture&nbsp;stamp&nbsp;to&nbsp;a&nbsp;local&nbsp;datetime&nbsp;for&nbsp;the&nbsp;DB.</span></dd></dl>
+ <dl><dt><a name="-wills_code"><strong>wills_code</strong></a>(st)</dt><dd><span class="code">Send&nbsp;the&nbsp;existing&nbsp;UDP&nbsp;rejection&nbsp;notification&nbsp;for&nbsp;an&nbsp;inspection.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>AI_CAPTURE_FRACTION</strong> = 0.5<br>
+<strong>AI_DEFECT_TOTAL_MIN</strong> = 75<br>
+<strong>AI_EMPTY_MIN</strong> = 80<br>
+<strong>AI_GOOD_ACCEPT_MIN</strong> = 60<br>
+<strong>CAMERA_AUTO_MODE</strong> = False<br>
+<strong>CAMERA_EXPOSURE</strong> = None<br>
+<strong>CAMERA_EXPOSURE_US</strong> = None<br>
+<strong>CAMERA_FORMAT</strong> = 'MJPG'<br>
+<strong>CAMERA_FPS</strong> = 120<br>
+<strong>CAMERA_HEIGHT</strong> = 1080<br>
+<strong>CAMERA_INDEX</strong> = 0<br>
+<strong>CAMERA_TEST</strong> = False<br>
+<strong>CAMERA_WIDTH</strong> = 1920<br>
+<strong>CAPTURE_UPDATE_PIXELS</strong> = 0.0<br>
+<strong>CENTER_CAPTURE_TOLERANCE</strong> = 30<br>
+<strong>CLASS_NAMES</strong> = ('crushed_can', 'damaged_can_body', 'damaged_rim', 'deformed_rim', 'good_cans', 'no_cans')<br>
+<strong>COUNT_DIRECTION</strong> = -1<br>
+<strong>COUNT_ENTRY_BAND_PIXELS</strong> = 36<br>
+<strong>COUNT_INITIAL_MOTION_PIXELS</strong> = 10<br>
+<strong>COUNT_LINE_FRACTION</strong> = 0.43<br>
+<strong>DB_ENABLED</strong> = True<br>
+<strong>DB_PATH</strong> = PosixPath('/mnt/data/combined_ai_update/inspections.db')<br>
+<strong>DEFAULT_SETTINGS</strong> = {'AI_CAPTURE_FRACTION': 0.5, 'AI_DEFECT_TOTAL_MIN': 75, 'AI_EMPTY_MIN': 80, 'AI_GOOD_ACCEPT_MIN': 60, 'COUNT_LINE_FRACTION': 0.43, 'INNER_ONLY_REVIEW_FRAMES': 3, 'MAX_CAN_RADIUS': 190, 'MAX_CONTOUR_AREA': 145000, 'MIN_CAN_RADIUS': 45, 'MIN_CIRCULARITY': 0.85, ...}<br>
+<strong>DETECTION_SIZE</strong> = 300<br>
+<strong>DISABLE_VISION</strong> = False<br>
+<strong>DISPLAY_FPS</strong> = 24<br>
+<strong>GOOD_CLASS_INDEX</strong> = 4<br>
+<strong>GREEN</strong> = 5<br>
+<strong>HEF_PATH</strong> = '/mnt/data/combined_ai_update/can_grading_model.hef'<br>
+<strong>HOLD_SECONDS</strong> = 5.0<br>
+<strong>INFERENCE_QUEUE_SIZE</strong> = 8<br>
+<strong>INNER_ONLY_REVIEW_FRAMES</strong> = 3<br>
+<strong>MAX_CAN_RADIUS</strong> = 190<br>
+<strong>MAX_CONTOUR_AREA</strong> = 145000<br>
+<strong>MAX_TRACK_ASSOCIATION_AGE</strong> = 0.45<br>
+<strong>METRICS_DIRECTORY</strong> = PosixPath('/mnt/data/combined_ai_update/shared_data')<br>
+<strong>METRICS_FILE</strong> = PosixPath('/mnt/data/combined_ai_update/shared_data/live_metrics.json')<br>
+<strong>METRICS_TEMP</strong> = PosixPath('/mnt/data/combined_ai_update/shared_data/live_metrics.tmp')<br>
+<strong>MIN_CAN_RADIUS</strong> = 45<br>
+<strong>MIN_CIRCULARITY</strong> = 0.85<br>
+<strong>MIN_CONTOUR_AREA</strong> = 14000<br>
+<strong>MIN_CONTOUR_FILL</strong> = 0.24<br>
+<strong>OUTER_MAX_AREA</strong> = 500000<br>
+<strong>OUTER_MAX_RADIUS</strong> = 395<br>
+<strong>OUTER_MIN_AREA</strong> = 220000<br>
+<strong>OUTER_MIN_RADIUS</strong> = 215<br>
+<strong>PANEL_WIDTH</strong> = 360<br>
+<strong>RAW_PREVIEW</strong> = False<br>
+<strong>RED</strong> = 26<br>
+<strong>RIM_CENTER_ALIGNMENT_PX</strong> = 45<br>
+<strong>RIM_FAIL_ENABLED</strong> = True<br>
+<strong>ROI_OFFSET_X</strong> = 50<br>
+<strong>ROI_OFFSET_Y</strong> = 0<br>
+<strong>ROI_SIZE</strong> = 900<br>
+<strong>SAVE_MODEL_IMAGES</strong> = False<br>
+<strong>SCREEN_HEIGHT</strong> = 600<br>
+<strong>SCREEN_WIDTH</strong> = 1024<br>
+<strong>SETTINGS_SPEC</strong> = (('AI_DEFECT_TOTAL_MIN', 'Combined defects', 5, 0, 100), ('AI_GOOD_ACCEPT_MIN', 'Good can minimum', 5, 0, 100), ('AI_EMPTY_MIN', 'No can minimum', 5, 0, 100), ('ROI_OFFSET_X', 'ROI horizontal', 10, -500, 500), ('ROI_OFFSET_Y', 'ROI vertical', 10, -500, 500), ('COUNT_LINE_FRACTION', 'Count line %', 0.02, 0.1, 0.9), ('AI_CAPTURE_FRACTION', 'AI capture %', 0.02, 0.1, 0.9), ('MIN_CONTOUR_AREA', 'Min inner area', 2000, 1000, 140000), ('MAX_CONTOUR_AREA', 'Max inner area', 5000, 20000, 300000), ('MIN_CAN_RADIUS', 'Min inner radius', 5, 10, 185), ('MAX_CAN_RADIUS', 'Max inner radius', 5, 60, 300), ('OUTER_MIN_AREA', 'Outer min area', 10000, 120000, 600000), ('OUTER_MAX_AREA', 'Outer max area', 10000, 320000, 800000), ('OUTER_MIN_RADIUS', 'Outer min radius', 10, 150, 450), ('OUTER_MAX_RADIUS', 'Outer max radius', 10, 250, 550), ('RIM_CENTER_ALIGNMENT_PX', 'Rim align tolerance', 5, 10, 120), ('INNER_ONLY_REVIEW_FRAMES', 'Inner only frames', 1, 1, 15), ('TRACK_MATCH_DISTANCE', 'Track distance', 10, 40, 300), ('MIN_CIRCULARITY', 'Rim circularity', 0.02, 0.4, 1.0), ('TRACK_CONFIRM_FRAMES', 'Confirm frames', 1, 1, 5))<br>
+<strong>SETTING_GROUPS</strong> = {'AI decision': ('AI_DEFECT_TOTAL_MIN', 'AI_GOOD_ACCEPT_MIN', 'AI_EMPTY_MIN'), 'Inner rim': ('MIN_CONTOUR_AREA', 'MAX_CONTOUR_AREA', 'MIN_CAN_RADIUS', 'MAX_CAN_RADIUS'), 'Outer rim': ('OUTER_MIN_AREA', 'OUTER_MAX_AREA', 'OUTER_MIN_RADIUS', 'OUTER_MAX_RADIUS'), 'Position': ('ROI_OFFSET_X', 'ROI_OFFSET_Y', 'COUNT_LINE_FRACTION', 'AI_CAPTURE_FRACTION'), 'Tracking': ('RIM_CENTER_ALIGNMENT_PX', 'INNER_ONLY_REVIEW_FRAMES', 'TRACK_MATCH_DISTANCE', 'TRACK_CONFIRM_FRAMES', 'MIN_CIRCULARITY')}<br>
+<strong>SETTING_LOOKUP</strong> = {'AI_CAPTURE_FRACTION': ('AI_CAPTURE_FRACTION', 'AI capture %', 0.02, 0.1, 0.9), 'AI_DEFECT_TOTAL_MIN': ('AI_DEFECT_TOTAL_MIN', 'Combined defects', 5, 0, 100), 'AI_EMPTY_MIN': ('AI_EMPTY_MIN', 'No can minimum', 5, 0, 100), 'AI_GOOD_ACCEPT_MIN': ('AI_GOOD_ACCEPT_MIN', 'Good can minimum', 5, 0, 100), 'COUNT_LINE_FRACTION': ('COUNT_LINE_FRACTION', 'Count line %', 0.02, 0.1, 0.9), 'INNER_ONLY_REVIEW_FRAMES': ('INNER_ONLY_REVIEW_FRAMES', 'Inner only frames', 1, 1, 15), 'MAX_CAN_RADIUS': ('MAX_CAN_RADIUS', 'Max inner radius', 5, 60, 300), 'MAX_CONTOUR_AREA': ('MAX_CONTOUR_AREA', 'Max inner area', 5000, 20000, 300000), 'MIN_CAN_RADIUS': ('MIN_CAN_RADIUS', 'Min inner radius', 5, 10, 185), 'MIN_CIRCULARITY': ('MIN_CIRCULARITY', 'Rim circularity', 0.02, 0.4, 1.0), ...}<br>
+<strong>SHOW_DASHBOARD</strong> = True<br>
+<strong>TOUCH_LABELS</strong> = {'AI_CAPTURE_FRACTION': 'AI capture', 'AI_DEFECT_TOTAL_MIN': 'Combined defects', 'AI_EMPTY_MIN': 'No can minimum', 'AI_GOOD_ACCEPT_MIN': 'Good can minimum', 'COUNT_LINE_FRACTION': 'Count line', 'INNER_ONLY_REVIEW_FRAMES': 'Inner-only frames', 'MAX_CAN_RADIUS': 'Max radius', 'MAX_CONTOUR_AREA': 'Max area', 'MIN_CAN_RADIUS': 'Min radius', 'MIN_CIRCULARITY': 'Circularity', ...}<br>
+<strong>TRACK_CONFIRM_FRAMES</strong> = 2<br>
+<strong>TRACK_MATCH_DISTANCE</strong> = 155<br>
+<strong>TRACK_MISSING_SECONDS</strong> = 5.0<br>
+<strong>TRACK_SMOOTHING</strong> = 0.7<br>
+<strong>VISION_QUEUE_SIZE</strong> = 6<br>
+<strong>WINDOW_NAME</strong> = 'Live Can Inspection Dashboard'<br>
+<strong>YELLOW</strong> = 6<br>
+<strong>chip</strong> = None<br>
+<strong>db_queue</strong> = &lt;queue.Queue object&gt;<br>
+<strong>frame_queue</strong> = &lt;queue.Queue object&gt;<br>
+<strong>frame_queue_stats</strong> = {'high_watermark': 0, 'overflow': 0}<br>
+<strong>frame_queue_stats_lock</strong> = &lt;unlocked _thread.lock object&gt;<br>
+<strong>image_save_queue</strong> = &lt;queue.Queue object&gt;<br>
+<strong>inference_queue</strong> = &lt;queue.Queue object&gt;<br>
+<strong>light_closed</strong> = False<br>
+<strong>light_current</strong> = None<br>
+<strong>light_fault</strong> = False<br>
+<strong>light_lock</strong> = &lt;unlocked _thread.lock object&gt;<br>
+<strong>motor</strong> = None<br>
+<strong>reset_request</strong> = &lt;threading.Event at 0x7f894fb47890: unset&gt;<br>
+<strong>result_queue</strong> = &lt;queue.Queue object&gt;<br>
+<strong>run_info</strong> = {'fatal_error': None, 'prior_resets': {'failed': 0, 'graded': 0, 'passed': 0}, 'session_start': None}<br>
+<strong>settings_store</strong> = None<br>
+<strong>shared</strong> = {'capture_fps': 0.0, 'circles': (), 'display_fps': 0.0, 'frame': None, 'frame_at': 0.0, 'rim_marks': (), 'roi_box': None, 'state': {'area': 0.0, 'circularity': 0.0, 'color': (140, 140, 160), 'confidence': 0.0, 'failed': 0, 'graded': 0, 'latency': 0.0, 'passed': 0, 'pending': 0, 'prediction': 'SCANNING...', ...}, 'thumb': None, 'track_count': 0, ...}<br>
+<strong>shared_lock</strong> = &lt;unlocked _thread.lock object&gt;<br>
+<strong>stop_event</strong> = &lt;threading.Event at 0x7f894fb47250: unset&gt;<br>
+<strong>ui_state</strong> = {'category': 'Position', 'defaults_confirm_until': 0.0, 'exit_confirm_until': 0.0, 'exit_requested': False, 'notice': '', 'notice_until': 0.0, 'reset_confirm_until': 0.0, 'selected_setting': 'COUNT_LINE_FRACTION', 'tab': 'inspection'}</td></tr></table>
+</body></html>
