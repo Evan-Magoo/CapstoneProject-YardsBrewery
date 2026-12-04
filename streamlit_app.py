@@ -20,7 +20,7 @@ if DEMO:
     DB_PATH = demo_database()
     st.warning('DEMO · Simulated results and a repeated illustrative image. No camera or machine is connected to this sample.')
 refresh = st.sidebar.toggle('Live updates', value=True)
-interval = st.sidebar.selectbox('Refresh interval (seconds)', [2, 5, 10, 30], index=1)
+interval = st.sidebar.selectbox('Refresh interval (seconds)', [1, 2, 5, 10, 30], index=1)
 view = st.sidebar.radio('View', ['Live production', 'Performance & records', 'Failed inspections'])
 st.sidebar.caption('Monitoring only. Change appearance using Settings → Theme in the Streamlit menu.')
 with st.sidebar.expander('Connect the station'):

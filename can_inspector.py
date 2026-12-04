@@ -738,7 +738,7 @@ def dashboard_preview_worker():
                 last_frame_at = frame_at
             except Exception as exc:
                 print(f'[PREVIEW ERROR] {exc}', file=sys.stderr, flush=True)
-        stop_event.wait(0.5)
+        stop_event.wait(1)
 
 
 def wall_time(monotonic_ts):
