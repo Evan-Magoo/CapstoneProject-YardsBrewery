@@ -61,12 +61,9 @@ The classifier distinguishes six categories:
 
 | Class | Description |
 |---|---|
-| `crushed_can` | Severely crushed can |
-| `damaged_can_body` | Visible body damage |
-| `damaged_rim` | Damaged rim |
-| `deformed_rim` | Misshapen rim |
-| `good_cans` | Acceptable-looking can |
-| `no_cans` | Empty or invalid capture |
+| `bad_can` | Damaged or deformed can |
+| `good_can` | Acceptable-looking can |
+| `no_can` | Empty or invalid capture |
 
 Instead of relying exclusively on the highest-scoring class, the application sums the scores of the four defect classes. This allows a can to be identified as defective even when the classifier is uncertain about the specific defect type.
 
