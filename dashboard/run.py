@@ -8,7 +8,7 @@ def main():
     if sys.version_info[:2] != (3, 12):
         raise SystemExit(
             "This dashboard targets Python 3.12. Run: "
-            ".venv-dashboard-py312/bin/python dashboard/run.py"
+            ".venv/bin/python dashboard/run.py"
         )
     root = Path(__file__).resolve().parents[1]
     os.chdir(root)

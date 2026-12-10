@@ -1,3 +1,7 @@
+# Six-class station integration
+
+For the current six-class Hailo program, follow [SIX_CLASS_SETUP.md](../SIX_CLASS_SETUP.md) and run `./setup.sh` once, then `./launch_all.sh`. All three programs use the same `.venv`. The instructions below describe the older three-class/legacy workflow, not the six-class launch.
+
 # Yards inspection dashboard
 
 Use `python -m old_can_testers.can_tester_dbLogging` from the repository root as the camera-owning inspection program and
@@ -12,10 +16,9 @@ fresh environment; activating an old Python 3.13 environment does not convert it
 From the repository root:
 
 ```sh
-python3.12 -m venv .venv-dashboard-py312
-source .venv-dashboard-py312/bin/activate
+./setup.sh
+source .venv/bin/activate
 python --version  # must show Python 3.12.x
-python -m pip install -r requirements-dashboard.txt
 python dashboard/run.py
 ```
 
@@ -106,8 +109,7 @@ for the same database but do not publish camera previews or failed images.
 Local automated checks:
 
 ```sh
-source .venv-dashboard-py312/bin/activate
-python -m pip install -r requirements-dashboard-test.txt
+source .venv/bin/activate
 python -m pip check
 python -m unittest discover -s tests -v
 ```
