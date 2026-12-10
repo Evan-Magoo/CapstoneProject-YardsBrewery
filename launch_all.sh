@@ -77,24 +77,31 @@ def wait_until(seconds):
         time.sleep(0.1)
 
 try:
-    dashboards_only = bool(args and args[0] == "--dashboards-only")
-    if dashboards_only: args = args[1:]
-    import streamlit, pandas, pyarrow
+    dashboards_only = "--dashboards-only" in args
+    if dashboards_only: args = [arg for arg in args if arg != "--dashboards-only"]
+    no_streamlit = "--no-streamlit" in args
+    if dashboards_only and no_streamlit:
+        sys.exit("--dashboards-only and --no-streamlit cannot be combined.")
+    if not no_streamlit:
+        import streamlit, pandas, pyarrow
     if sys.version_info[:2] != (3,12):
         sys.exit("Python 3.12 required. Run ./setup.sh.")
     if not dashboards_only:
         if not pathlib.Path(os.environ["YARDS_HEF"]).is_file():
             sys.exit("Missing six-class HEF: " + os.environ["YARDS_HEF"])
         import cv2, numpy, lgpio, hailo_platform
-    for port in (8501,):
-        with socket.socket() as s:
-            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            try: s.bind(("0.0.0.0",port))
-            except OSError as exc: sys.exit(f"Port {port} unavailable: {exc}")
-    common = ["--server.address", "0.0.0.0", "--server.headless", "true"]
-    start("Unified dashboard", ["-m", "streamlit", "run", "streamlit_app.py", *common, "--server.port", "8501"])
-    print("Unified dashboard: http://localhost:8501", flush=True)
-    print("LAN IP(s): " + subprocess.getoutput("hostname -I"), flush=True)
+    if not no_streamlit:
+        for port in (8501,):
+            with socket.socket() as s:
+                s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                try: s.bind(("0.0.0.0",port))
+                except OSError as exc: sys.exit(f"Port {port} unavailable: {exc}")
+        common = ["--server.address", "0.0.0.0", "--server.headless", "true"]
+        start("Unified dashboard", ["-m", "streamlit", "run", "streamlit_app.py", *common, "--server.port", "8501"])
+        print("Unified dashboard: http://localhost:8501", flush=True)
+        print("LAN IP(s): " + subprocess.getoutput("hostname -I"), flush=True)
+    else:
+        print("Streamlit disabled; running inspection only.", flush=True)
     print("Stop: Ctrl+C, touch EXIT or Q in inspection window, or ./launch_all.sh --stop", flush=True)
     if not dashboards_only:
         start("Inspection", ["can_inspector.py", *args])

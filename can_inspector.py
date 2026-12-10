@@ -1,17 +1,19 @@
-"""Yards Brewery six-class can inspection station for Raspberry Pi 5.
+"""Yards Brewery three-class can inspection station for Raspberry Pi 5.
 
 The station captures camera frames, tracks can rims, runs grayscale Hailo-8
 classification, and publishes inspection results to SQLite and Streamlit.
 The OpenCV touchscreen provides persistent inspection thresholds and camera
-height controls. AI grading combines the four defect scores and compares
-them against adjustable defect, good-can and empty-frame thresholds.
+height controls. AI grading compares the three class scores against
+adjustable bad-can, good-can and empty-frame thresholds.
 Uncertain decisions remain review failures. GPIO stack lights and UDP rejection requests are managed
 by the running station.
 
 Importing this module does not initialize hardware, start threads, or write
 settings. Run main() or execute this file to start the station. For a camera
 throughput diagnostic, execute with --camera-test. Use the project launcher
-for normal operation, including the Streamlit dashboard.
+for normal operation, including the Streamlit dashboard. The kiosk defaults
+to 1920x1080; use --screen WIDTHxHEIGHT or --screen auto to override. Use --no-streamlit
+to disable web dashboard publishing without disabling SQLite or the local HMI.
 
 Documentation: python -m pydoc can_inspector
 """
@@ -35,9 +37,10 @@ DB_PATH = Path(os.environ.get('YARDS_METRICS_DB', Path(__file__).resolve().paren
 # ---------------------- CONFIGURATION ----------------------
 HEF_PATH = os.environ.get('YARDS_HEF', str(Path(__file__).resolve().parent / 'can_grading_model.hef'))
 # Alphabetical YOLO classification order; verify against original .pt model.names.
-CLASS_NAMES = ('crushed_can', 'damaged_can_body', 'damaged_rim',
-               'deformed_rim', 'good_cans', 'no_cans')
-GOOD_CLASS_INDEX = CLASS_NAMES.index('good_cans')
+CLASS_NAMES = ('bad_can', 'good_can', 'no_can')
+BAD_CLASS_INDEX = CLASS_NAMES.index('bad_can')
+GOOD_CLASS_INDEX = CLASS_NAMES.index('good_can')
+EMPTY_CLASS_INDEX = CLASS_NAMES.index('no_can')
 CAMERA_INDEX = 0
 # Preserve the original 1920x1080 camera framing and 900x900 model ROI.
 # ELP verified on this Pi: MJPEG 1920x1080 at approximately 94.77 decoded FPS with buffer=4.
@@ -48,14 +51,16 @@ CAMERA_EXPOSURE = None
 CAMERA_TEST = False
 CAMERA_AUTO_MODE = False
 CAMERA_EXPOSURE_US = None
-SCREEN_WIDTH, SCREEN_HEIGHT = 1024, 600  # Fallback only; auto-detected below
-PANEL_WIDTH = 360
+SCREEN_WIDTH, SCREEN_HEIGHT = 1920, 1080  # Default kiosk canvas
+PANEL_WIDTH = 845
+UI_SCALE = 1.8  # Relative to the original 600px-tall touchscreen
 DISPLAY_FPS = 24  # Limit costly GUI resizing to leave CPU time for detection
 SHOW_DASHBOARD = True
 # Full HMI is default; --raw enables diagnostic preview; --full remains compatible.
 RAW_PREVIEW = False
 DISABLE_VISION = False
 DB_ENABLED = True   # [DB] --no-db runs without SQLite logging
+STREAMLIT_ENABLED = True  # --no-streamlit disables web dashboard publishing
 SAVE_MODEL_IMAGES = False  # Opt-in PNG saving
 RIM_FAIL_ENABLED = True    # [DB] True = low circularity counts + logs as FAIL 'DEFECTIVE RIM' (like v2)
 ROI_SIZE = 900             # Original camera pixel coordinates
@@ -101,6 +106,7 @@ WINDOW_NAME = 'Live Can Inspection Dashboard'
 RED = 26
 YELLOW = 6
 GREEN = 5
+REJECTOR_IP = "192.168.50.10"
 
 # -----------------------------------------------------------
 
@@ -126,6 +132,9 @@ shared = {
                   graded=0),  # [DB] cans that reached the trigger window = image_count
 }
 
+def reject(can_number: int):
+    socket.socket(socket.AF_INET, socket.SOCK_DGRAM).sendto(bytes([2, (can_number % 256)]), ("192.168.50.10", 5000))
+    print(f"[REJECTOR] Bad can #{(can_number % 256)} received")
 
 # ---------------------- CLICKABLE HMI SETTINGS ----------------------
 # These limits are deliberately bounded to reduce accidental unsafe tuning.
@@ -135,7 +144,7 @@ AI_DEFECT_TOTAL_MIN = 75
 AI_GOOD_ACCEPT_MIN = 60
 AI_EMPTY_MIN = 80
 SETTINGS_SPEC = (
-    ('AI_DEFECT_TOTAL_MIN','Combined defects',5,0,100),
+    ('AI_DEFECT_TOTAL_MIN','Bad can minimum',5,0,100),
     ('AI_GOOD_ACCEPT_MIN','Good can minimum',5,0,100),
     ('AI_EMPTY_MIN','No can minimum',5,0,100),
     ('ROI_OFFSET_X',        'ROI horizontal',       10,   -500, 500),
@@ -220,7 +229,7 @@ SETTING_GROUPS = {
     'AI decision': ('AI_DEFECT_TOTAL_MIN','AI_GOOD_ACCEPT_MIN','AI_EMPTY_MIN'),
 }
 SETTING_LOOKUP = {row[0]: row for row in SETTINGS_SPEC}
-TOUCH_LABELS = {'AI_DEFECT_TOTAL_MIN':'Combined defects','AI_GOOD_ACCEPT_MIN':'Good can minimum','AI_EMPTY_MIN':'No can minimum','ROI_OFFSET_X':'ROI horizontal','ROI_OFFSET_Y':'ROI vertical',
+TOUCH_LABELS = {'AI_DEFECT_TOTAL_MIN':'Bad can minimum','AI_GOOD_ACCEPT_MIN':'Good can minimum','AI_EMPTY_MIN':'No can minimum','ROI_OFFSET_X':'ROI horizontal','ROI_OFFSET_Y':'ROI vertical',
     'COUNT_LINE_FRACTION':'Count line','AI_CAPTURE_FRACTION':'AI capture',
     'MIN_CONTOUR_AREA':'Min area','MAX_CONTOUR_AREA':'Max area',
     'MIN_CAN_RADIUS':'Min radius','MAX_CAN_RADIUS':'Max radius',
@@ -231,33 +240,38 @@ TOUCH_LABELS = {'AI_DEFECT_TOTAL_MIN':'Combined defects','AI_GOOD_ACCEPT_MIN':'G
     'MIN_CIRCULARITY':'Circularity'}
 
 
+def ui_px(value):
+    """Scale logical touchscreen pixels to the configured display."""
+    return max(1, round(value * UI_SCALE))
+
+
 def touch_layout():
     """Calculate shared drawing and hit-test rectangles for touchscreen settings."""
     w,h = PANEL_WIDTH,SCREEN_HEIGHT
-    m,gap = 8,6
-    nav_h = 48 if h >= 480 else 40
+    m,gap = ui_px(8),ui_px(6)
+    nav_h = ui_px(48 if h >= 480 else 40)
     half = (w-2*m-gap)//2
     third = (w-2*m-2*gap)//3
     tabs = {name:(m+i*(third+gap),m,m+i*(third+gap)+third,m+nav_h)
             for i,name in enumerate(('inspection','settings','camera'))}
-    cat_h = 38 if h >= 600 else 32
+    cat_h = ui_px(38 if h >= 600 else 32)
     cat_top = m+nav_h+gap
     cats = {name:(m+(i%2)*(half+gap),cat_top+(i//2)*(cat_h+gap),
                   m+(i%2)*(half+gap)+half,cat_top+(i//2)*(cat_h+gap)+cat_h)
             for i,name in enumerate(SETTING_GROUPS)}
-    footer_h = 48 if h >= 480 else 40
+    footer_h = ui_px(48 if h >= 480 else 40)
     footer_y = h-footer_h-m
-    notice_y = footer_y-25
-    rows_top = cat_top+((len(SETTING_GROUPS)+1)//2)*(cat_h+gap)+4
+    notice_y = footer_y-ui_px(25)
+    rows_top = cat_top+((len(SETTING_GROUPS)+1)//2)*(cat_h+gap)+ui_px(4)
     keys = SETTING_GROUPS[ui_state['category']]
-    row_h = min(86,(notice_y-rows_top)//len(keys))
-    button_w = min(68,max(48,int(w*.15)))
+    row_h = min(ui_px(86),(notice_y-rows_top)//len(keys))
+    button_w = min(ui_px(68),max(ui_px(48),int(w*.15)))
     rows = []
     for i,key in enumerate(keys):
         y = rows_top+i*row_h
-        rect = (m,y,w-m,y+row_h-5)
-        minus = (w-m-2*button_w-gap,y,w-m-button_w-gap,y+row_h-5)
-        plus = (w-m-button_w,y,w-m,y+row_h-5)
+        rect = (m,y,w-m,y+row_h-ui_px(5))
+        minus = (w-m-2*button_w-gap,y,w-m-button_w-gap,y+row_h-ui_px(5))
+        plus = (w-m-button_w,y,w-m,y+row_h-ui_px(5))
         rows.append((key,rect,minus,plus))
     return tabs,cats,rows,(m,footer_y,m+half,h-m),(m+half+gap,footer_y,w-m,h-m),notice_y
 
@@ -334,7 +348,7 @@ def on_dashboard_mouse(event,x,y,flags,userdata):
     now = time.monotonic()
     for name,rect in tabs.items():
         if hit(rect,x,y):
-            if motor is not None and name != 'camera': motor.stop()
+            if motor is not None and motor.ready and name != 'camera': motor.stop()
             ui_state.pop('motor_confirm', None)
             ui_state['tab'] = name
             ui_state['notice_until'] = 0.0
@@ -394,16 +408,17 @@ def touch_text(panel,text,rect,scale=.68,color=(235,235,245),thickness=1,center=
     text = str(text)
     font = cv2.FONT_HERSHEY_SIMPLEX
     # Slightly larger touchscreen text, still constrained by each control.
-    scale *= 1.18
+    scale *= 1.18 * UI_SCALE
+    thickness = ui_px(thickness)
     if scale >= .88:
         thickness = max(thickness, 2)
-    while scale > .28:
+    while scale > .28 * UI_SCALE:
         (tw,th),bl = cv2.getTextSize(text,font,scale,thickness)
-        if tw <= x2-x1-12 and th+bl <= y2-y1-4:
+        if tw <= x2-x1-ui_px(12) and th+bl <= y2-y1-ui_px(4):
             break
-        scale -= .03
+        scale -= .03 * UI_SCALE
     (tw,th),bl = cv2.getTextSize(text,font,scale,thickness)
-    x = (x1+x2-tw)//2 if center else x1+6
+    x = (x1+x2-tw)//2 if center else x1+ui_px(6)
     y = (y1+y2+th-bl)//2
     cv2.putText(panel,text,(x,y),font,scale,color,thickness,cv2.LINE_AA)
 
@@ -438,8 +453,8 @@ def draw_settings_panel():
         if selected:
             cv2.rectangle(panel,(x1,y1),(x2,y2),(245,200,80),1)
         mid = (y1+y2)//2
-        touch_text(panel,TOUCH_LABELS[key],(x1,y1,minus[0]-4,mid),.53,center=False)
-        touch_text(panel,format_setting_value(key,globals()[key]),(x1,mid,minus[0]-4,y2),.72,(110,230,255),2,False)
+        touch_text(panel,TOUCH_LABELS[key],(x1,y1,minus[0]-ui_px(4),mid),.53,center=False)
+        touch_text(panel,format_setting_value(key,globals()[key]),(x1,mid,minus[0]-ui_px(4),y2),.72,(110,230,255),2,False)
         touch_button(panel,minus,'-',scale=1.05)
         touch_button(panel,plus,'+',scale=1.05)
     touch_button(panel,left,'CONFIRM' if now < ui_state['defaults_confirm_until'] else 'DEFAULTS',fill=(38,83,120),scale=.62)
@@ -452,18 +467,18 @@ def draw_touch_inspection(st,camera_fps,vision_fps,display_fps,active_count):
     w,h=PANEL_WIDTH,SCREEN_HEIGHT
     p=np.full((h,w,3),(18,18,24),np.uint8)
     tabs,_,_,left,right,notice_y=touch_layout()
-    top=tabs['inspection'][3]+8
+    top=tabs['inspection'][3]+ui_px(8)
     # Relative layout keeps all metrics visible at 800x480 and 1024x600.
-    available=notice_y-top-4
-    def band(a,b): return top+round(available*a),top+round(available*b)-5
-    m=8
+    available=notice_y-top-ui_px(4)
+    def band(a,b): return top+round(available*a),top+round(available*b)-ui_px(5)
+    m=ui_px(8)
     y1,y2=band(0,.17)
     color=st['color']
     cv2.rectangle(p,(m,y1),(w-m,y2),(36,36,50),-1)
     cv2.rectangle(p,(m,y1),(w-m,y2),color,2)
     touch_text(p,st['status'],(m,y1,w-m,y2),.82,(255,255,255),2)
     def cards(items,a,b):
-        y1,y2=band(a,b); n=len(items); gap=5; cw=(w-2*m-(n-1)*gap)//n
+        y1,y2=band(a,b); n=len(items); gap=ui_px(5); cw=(w-2*m-(n-1)*gap)//n
         for i,(label,value,col) in enumerate(items):
             x=m+i*(cw+gap); split=y1+round((y2-y1)*.40)
             cv2.rectangle(p,(x,y1),(x+cw,y2),(42,42,58),-1)
@@ -488,10 +503,10 @@ def draw_touch_inspection(st,camera_fps,vision_fps,display_fps,active_count):
 def motor_layout():
     """Calculate touch target rectangles for the camera-height controls."""
     w,h=PANEL_WIDTH,SCREEN_HEIGHT
-    top=64; bottom=h-8; gap=5; rh=(bottom-top-7*gap)//8
+    m=ui_px(8); top=ui_px(64); bottom=h-m; gap=ui_px(5); rh=(bottom-top-7*gap)//8
     def row(i,n):
-        bw=(w-16-(n-1)*gap)//n; y=top+i*(rh+gap)
-        return [(8+j*(bw+gap),y,8+j*(bw+gap)+bw,y+rh) for j in range(n)]
+        bw=(w-2*m-(n-1)*gap)//n; y=top+i*(rh+gap)
+        return [(m+j*(bw+gap),y,m+j*(bw+gap)+bw,y+rh) for j in range(n)]
     return {**dict(zip(('12 oz','16 oz','19.2 oz'),row(0,3))),
         **dict(zip(('go','save','ref'),row(1,3))),
         'position':row(2,1)[0], **dict(zip(('up','stop','down'),row(3,3))),
@@ -501,7 +516,7 @@ def motor_layout():
 
 def motor_click(x,y):
     """Handle manual motor movement, presets, calibration and motor settings."""
-    if motor is None: return
+    if motor is None or not motor.ready: return
     c=motor.c
     action=next((k for k,r in motor_layout().items() if hit(r,x,y)),None)
     if action=='stop': motor.stop(); return
@@ -525,7 +540,10 @@ def motor_click(x,y):
 def draw_motor_panel():
     """Render the camera-height control panel and current motor status."""
     panel=np.full((SCREEN_HEIGHT,PANEL_WIDTH,3),(18,18,24),np.uint8)
-    if motor is None: return panel
+    if motor is None or not motor.ready:
+        touch_text(panel, 'Camera height controls unavailable',
+                   (ui_px(8), ui_px(72), PANEL_WIDTH-ui_px(8), ui_px(120)), .60, (175,180,200))
+        return panel
     c=motor.c; r=motor_layout()
     for name,target in c['presets'].items(): touch_button(panel,r[name],name,c['selected']==name,scale=.65)
     for action,label in [('go','GO'),('save','SAVE'),('ref','REF'),('up','UP'),('stop','STOP'),('down','DOWN'),('steps-','-'),('steps+','+'),('speed-','-'),('speed+','+')]:
@@ -549,7 +567,7 @@ def draw_hmi_panel(base,st,thumb,camera_fps,vision_fps,display_fps,active_count)
     draw_tab_bar(panel)
     *_,notice_y=touch_layout()
     if time.monotonic()<ui_state['notice_until']:
-        touch_text(panel,ui_state['notice'],(8,notice_y,PANEL_WIDTH-8,notice_y+23),.52,(110,230,255))
+        touch_text(panel,ui_state['notice'],(ui_px(8),notice_y,PANEL_WIDTH-ui_px(8),notice_y+ui_px(23)),.52,(110,230,255))
     return panel
 
 # --------------------------------------------------------------------
@@ -563,6 +581,8 @@ METRICS_TEMP = METRICS_DIRECTORY / 'live_metrics.tmp'
 
 def publish_metrics(image_count, pass_count, fail_count):
     """Publish a complete, consistent snapshot for the Streamlit dashboard."""
+    if not STREAMLIT_ENABLED:
+        return
     image_count = int(image_count)
     pass_count = int(pass_count)
     fail_count = int(fail_count)
@@ -585,6 +605,8 @@ def publish_metrics(image_count, pass_count, fail_count):
 
 def publish_shared_metrics():
     """Read all counters under one lock and publish without holding the lock."""
+    if not STREAMLIT_ENABLED:
+        return
     with shared_lock:
         st = dict(shared['state'])
     try:
@@ -680,7 +702,7 @@ def model_image_writer(session_directory):
 def db_writer():
     """Persist decisions, session status and latest thumbnails off the vision thread."""
     import inspections_db as storage
-    latest = PreviewPublisher(METRICS_DIRECTORY)
+    latest = PreviewPublisher(METRICS_DIRECTORY) if STREAMLIT_ENABLED else None
     print(f'[INFO] SQLite logging to {storage.DB_PATH}', flush=True)
     while True:
         job = db_queue.get()
@@ -690,7 +712,7 @@ def db_writer():
         try:
             if kind == 'can':
                 storage.log_can(*args)
-                if args[5] is not None:
+                if latest is not None and args[5] is not None:
                     try:
                         latest.publish(args[5], name=f'latest-{storage.session_id(args[0])}-{args[1]}', force=True)
                     except Exception as exc:
@@ -714,6 +736,8 @@ def log_can(can_number, frame_time, verdict, defect_type, roi, circularity,
 
 def dashboard_preview_worker():
     """One JPEG per second from the existing camera; never opens another camera."""
+    if not STREAMLIT_ENABLED:
+        return
     publisher = PreviewPublisher(METRICS_DIRECTORY)
     last_frame_at = 0.0
     while not stop_event.is_set():
@@ -903,7 +927,7 @@ def camera_worker(cap):
 
 
 def get_probabilities(raw):
-    """Convert six finite classifier outputs to normalized scores."""
+    """Convert three finite classifier outputs to normalized scores."""
     vals = np.asarray(raw, dtype=np.float32).reshape(-1)
     if vals.size != len(CLASS_NAMES):
         raise ValueError(f'Expected {len(CLASS_NAMES)} classes; got {vals.shape}')
@@ -918,29 +942,26 @@ def get_probabilities(raw):
 
 
 def confidence_decision(probs):
-    """Group six normalized scores into defect, good and empty decisions.
+    """Apply bad-can, good-can and empty thresholds to three class scores.
 
-    Return (selected class index, selected class percent, combined defect
+    Return (selected class index, selected class percent, bad-can
     percent, review flag). A confident empty capture takes precedence, then
-    combined defects, then good cans. Defects use the highest-scoring defect
-    class as their reason. The class score is retained for database compatibility.
+    bad cans, then good cans. The class score is retained for database compatibility.
     Uncertain results remain review failures, not automatically accepted cans.
     Thresholds are experimental and require production validation.
     """
     import math
     scores = tuple(float(v) for v in probs)
     if len(scores) != len(CLASS_NAMES) or any(not math.isfinite(v) or v < 0 or v > 1.00001 for v in scores) or not math.isclose(sum(scores), 1., abs_tol=.001):
-        raise ValueError('Expected six normalized classifier scores')
-    defects = tuple(i for i, name in enumerate(CLASS_NAMES)
-                    if name not in ('good_cans', 'no_cans'))
-    empty = CLASS_NAMES.index('no_cans')
+        raise ValueError('Expected three normalized classifier scores')
+    empty = EMPTY_CLASS_INDEX
     good = GOOD_CLASS_INDEX
-    defect_total = sum(scores[i] for i in defects) * 100
-    defect_idx = max(defects, key=lambda i: scores[i])
+    defect_idx = BAD_CLASS_INDEX
+    defect_total = scores[defect_idx] * 100
     raw_idx = max(range(len(scores)), key=scores.__getitem__)
     defect_min, good_min, empty_min = AI_DEFECT_TOTAL_MIN, AI_GOOD_ACCEPT_MIN, AI_EMPTY_MIN
     eps = 1e-5
-    # A zero-score group never wins solely because its threshold is zero.
+    # A zero-score class never wins solely because its threshold is zero.
     if scores[empty] > 0 and scores[empty]*100 + eps >= empty_min:
         idx, review = empty, False
     elif defect_total > 0 and defect_total + eps >= defect_min:
@@ -1210,7 +1231,7 @@ def vision_worker():
             state.update(status='FAIL - AI QUEUE FULL', prediction='NOT INSPECTED',
                          color=(0, 60, 255), confidence=0.)
             log_can(can_number, frame_time, 'FAIL', 'NOT INSPECTED', image, circularity)
-            wills_code(state) # send network packets to the rejector
+            reject(state['total']) # send network packets to the rejector
 
     while not stop_event.is_set():
         now = time.monotonic()
@@ -1235,13 +1256,14 @@ def vision_worker():
                              color=(0, 60, 255), confidence=0.)
                 state['total'] += 1
                 state['failed'] += 1
+                reject(state['total'])
                 print(f'[ERROR] Inspection {job_id}: {error}', flush=True)
                 # [DB] save this can (Hailo failed, so no class or confidence)
                 log_can(job['can'], job['frame_time'], 'FAIL', 'AI ERROR', job['roi'], job['circ'], processing_ms=latency)
             else:
                 idx, confidence, defect_total, review = confidence_decision(probs)
                 state['confidence'] = confidence
-                print(f'[AI] Can #{job["can"]}: ' + ', '.join(f'{name}={float(score)*100:.4f}%' for name, score in zip(CLASS_NAMES, probs)) + f'; combined_defects={defect_total:.4f}%; decision={"REVIEW" if review else CLASS_NAMES[idx]}; review={review}', flush=True)
+                print(f'[AI] Can #{job["can"]}: ' + ', '.join(f'{name}={float(score)*100:.4f}%' for name, score in zip(CLASS_NAMES, probs)) + f'; bad_can_score={defect_total:.4f}%; decision={"REVIEW" if review else CLASS_NAMES[idx]}; review={review}', flush=True)
                 state['prediction'] = CLASS_NAMES[idx].replace('_', ' ').upper()
                 if GOOD_CLASS_INDEX is None:
                     state.update(status='REVIEW - CLASS UNMAPPED', color=(140, 140, 160))
@@ -1250,8 +1272,8 @@ def vision_worker():
                 elif review:
                     state['total'] += 1
                     state['failed'] += 1
-                    wills_code(state)
-                    reason = 'REVIEW - UNCERTAIN GROUP: ' + CLASS_NAMES[idx].replace('_', ' ').upper()
+                    reject(state['total'])
+                    reason = 'REVIEW - UNCERTAIN CLASS: ' + CLASS_NAMES[idx].replace('_', ' ').upper()
                     state.update(status='REVIEW - UNCERTAIN', color=(0, 190, 255))
                     indicate(YELLOW)
                     log_can(job['can'], job['frame_time'], 'FAIL', reason, job['roi'], job['circ'],
@@ -1259,7 +1281,6 @@ def vision_worker():
                 elif idx == GOOD_CLASS_INDEX:
                     state['total'] += 1
                     state['passed'] += 1
-                    wills_code(state)
                     state.update(status='PASS - GOOD CAN', color=(0, 255, 120))
                     indicate(GREEN)
                     # [DB] save this can
@@ -1268,16 +1289,15 @@ def vision_worker():
                 else:
                     state['total'] += 1
                     state['failed'] += 1
-                    wills_code(state)
-                    # A counted can classified as no_cans is an inspection failure, not a pass.
-                    defect_type = ('NO CAN DETECTED' if CLASS_NAMES[idx] == 'no_cans'
+                    reject(state['total'])
+                    # A counted can classified as no_can is an inspection failure, not a pass.
+                    defect_type = ('NO CAN DETECTED' if CLASS_NAMES[idx] == 'no_can'
                                    else CLASS_NAMES[idx].replace('_', ' ').upper())
                     state.update(status=f'FAIL - {defect_type}', color=(0, 60, 255))
                     indicate(YELLOW)
                     # [DB] save this can
                     log_can(job['can'], job['frame_time'], 'FAIL', defect_type, job['roi'], job['circ'],
                             CLASS_NAMES[idx], state['confidence'], latency)
-                    # Will's code here: the absolute can number is job['can']
             hold_until = now + HOLD_SECONDS
 
         # Reset only once outstanding AI results have been processed; no historical
@@ -1518,6 +1538,7 @@ def vision_worker():
                     state.update(status='FAIL - DEFECTIVE RIM',
                                  color=(0, 60, 255), prediction='DEFECTIVE RIM', confidence=0.)
                     # [DB] save this can (Hailo was skipped, so no class or confidence)
+                    reject(state['total'])
                     log_can(can_count, frame_time, 'FAIL', 'DEFECTIVE RIM', last_thumb, circ)
                     # Will's code here: the absolute can number is can_count
                     continue
@@ -1581,18 +1602,27 @@ def vision_worker():
 
 
 def detect_screen_size():
-    """Read Linux desktop resolution; --screen WIDTHxHEIGHT overrides detection."""
+    """Default to 1080p; --screen WIDTHxHEIGHT or --screen auto overrides it."""
+    auto = False
     for i, arg in enumerate(sys.argv):
         if arg == '--screen' and i + 1 < len(sys.argv):
+            if sys.argv[i + 1].lower() == 'auto':
+                auto = True
+                break
             match = re.fullmatch(r'(\d{3,5})[xX](\d{3,5})', sys.argv[i + 1])
             if not match:
                 raise ValueError('Use --screen 1024x600 or --screen 1920x1080')
             return tuple(map(int, match.groups()))
         if arg.startswith('--screen='):
+            if arg.split('=', 1)[1].lower() == 'auto':
+                auto = True
+                break
             match = re.fullmatch(r'(\d{3,5})[xX](\d{3,5})', arg.split('=', 1)[1])
             if not match:
                 raise ValueError('Use --screen=1024x600 or --screen=1920x1080')
             return tuple(map(int, match.groups()))
+    if not auto:
+        return 1920, 1080
     try:
         output = subprocess.check_output(['xrandr', '--current'],
                                          text=True, stderr=subprocess.DEVNULL, timeout=2)
@@ -1618,20 +1648,66 @@ def detect_screen_size():
         root.destroy()
         return result
     except Exception:
-        return 1024, 600
+        return 1920, 1080
 
 
 def configure_display():
-    """Detect display geometry and select the compact panel dimensions."""
-    global SCREEN_WIDTH, SCREEN_HEIGHT, PANEL_WIDTH
+    """Configure the native-size kiosk canvas and proportional touch controls."""
+    global SCREEN_WIDTH, SCREEN_HEIGHT, PANEL_WIDTH, UI_SCALE
     SCREEN_WIDTH, SCREEN_HEIGHT = detect_screen_size()
     if SCREEN_WIDTH < 640 or SCREEN_HEIGHT < 400:
         raise ValueError(f'Screen {SCREEN_WIDTH}x{SCREEN_HEIGHT} is too small')
-    PANEL_WIDTH = min(max(320, round(SCREEN_WIDTH * .44)), 600)
-    PANEL_WIDTH = min(PANEL_WIDTH, SCREEN_WIDTH - 280)
+    PANEL_WIDTH = min(max(320, round(SCREEN_WIDTH * .44)), SCREEN_WIDTH - 280)
+    UI_SCALE = max(1.0, min(SCREEN_HEIGHT / 600, PANEL_WIDTH / 360))
     print(f'[INFO] Display {SCREEN_WIDTH}x{SCREEN_HEIGHT}; '
           f'{"compact" if SCREEN_HEIGHT <= 850 else "expanded"} dashboard; '
           f'panel {PANEL_WIDTH}px', flush=True)
+
+
+def dashboard_is_fullscreen():
+    """Check both the fullscreen flag and rendered window size when supported."""
+    try:
+        if cv2.getWindowProperty(WINDOW_NAME, cv2.WND_PROP_FULLSCREEN) != cv2.WINDOW_FULLSCREEN:
+            return False
+    except cv2.error:
+        return False
+    try:
+        _, _, width, height = cv2.getWindowImageRect(WINDOW_NAME)
+        if width > 0 and height > 0:
+            return width >= SCREEN_WIDTH * .95 and height >= SCREEN_HEIGHT * .95
+    except (AttributeError, cv2.error):
+        pass  # Not every HighGUI backend supports querying window geometry.
+    return True
+
+
+def request_dashboard_fullscreen():
+    """Request real fullscreen rather than a maximized, decorated window."""
+    try:
+        cv2.setWindowProperty(WINDOW_NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+    except cv2.error:
+        pass  # Optional X11 window-manager fallback is handled separately.
+
+
+def request_native_borderless(fullscreen=False):
+    """Best-effort X11/XWayland decoration removal; no extra Python dependencies.
+
+    Native Wayland backends use the HighGUI fullscreen request instead.
+    Missing utilities or a window that has not mapped yet are harmless.
+    """
+    if not os.environ.get('DISPLAY'):
+        return
+    commands = [
+        ['xprop', '-name', WINDOW_NAME, '-f', '_MOTIF_WM_HINTS', '32c',
+         '-set', '_MOTIF_WM_HINTS', '2, 0, 0, 0, 0'],
+    ]
+    if fullscreen:
+        commands.append(['wmctrl', '-F', '-r', WINDOW_NAME, '-b', 'add,fullscreen'])
+    for command in commands:
+        try:
+            subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           timeout=.3, check=False)
+        except (OSError, subprocess.SubprocessError):
+            pass
 
 
 def compact_label(img, text, x, y, scale=.48, color=(175, 180, 200), thickness=1):
@@ -1942,8 +2018,15 @@ def run_station():
     global motor
     configure_display()
     if not RAW_PREVIEW:
-        motor = CameraHeight(lgpio, chip, settings_store, {RED,YELLOW,GREEN,23,25})
-        settings_store.save()
+        try:
+            motor = CameraHeight(lgpio, chip, settings_store, {RED,YELLOW,GREEN,23,25})
+        except Exception as exc:
+            # Optional camera-height hardware must not prevent inspection.
+            motor = None
+            print(f'[INFO] Camera height controls unavailable: {exc}', flush=True)
+        else:
+            if motor.ready:
+                settings_store.save()
     if not os.path.isfile(HEF_PATH):
         raise FileNotFoundError(f'HEF not found: {os.path.abspath(HEF_PATH)}')
     hef = HEF(HEF_PATH)
@@ -1956,8 +2039,8 @@ def run_station():
     if int(np.prod(output_info.shape)) != len(CLASS_NAMES):
         raise RuntimeError(f'HEF output {output_info.shape} does not match CLASS_NAMES')
     if GOOD_CLASS_INDEX is not None and (GOOD_CLASS_INDEX < 0 or GOOD_CLASS_INDEX >= len(CLASS_NAMES)
-                                          or CLASS_NAMES[GOOD_CLASS_INDEX] != 'good_cans'):
-        raise RuntimeError('GOOD_CLASS_INDEX must refer to good_cans, or be None')
+                                          or CLASS_NAMES[GOOD_CLASS_INDEX] != 'good_can'):
+        raise RuntimeError('GOOD_CLASS_INDEX must refer to good_can, or be None')
     print(f'[INFO] HEF input {input_info.shape}, output {output_info.shape}', flush=True)
     print(f'[INFO] Class order: {dict(enumerate(CLASS_NAMES))}', flush=True)
     print('[WARNING] Verify class order and preprocessing on labeled cans before production.',flush=True)
@@ -1971,7 +2054,7 @@ def run_station():
         print('[INFO] Capture does not wait for vision; queue overflow means frames were lost.',flush=True)
         workers = [
             threading.Thread(target=camera_worker,args=(cap,),daemon=True,name='camera'),
-            *([threading.Thread(target=dashboard_preview_worker, daemon=True, name='dashboard-preview')] if DB_ENABLED else []),
+            *([threading.Thread(target=dashboard_preview_worker, daemon=True, name='dashboard-preview')] if DB_ENABLED and STREAMLIT_ENABLED else []),
             threading.Thread(target=inference_worker,
                              args=(group,input_params,output_params,input_info,output_info),
                              daemon=True,name='hailo'),
@@ -1979,13 +2062,24 @@ def run_station():
         ]
         for worker in workers:
             worker.start()
+        next_fullscreen_retry = 0.0
         if SHOW_DASHBOARD:
-            cv2.namedWindow(WINDOW_NAME,cv2.WINDOW_NORMAL)
+            # GUI_NORMAL suppresses the Qt toolbar/status bar (zoom, save, etc.).
+            # The OS title bar is removed by true fullscreen, not by resizing.
+            flags = cv2.WINDOW_NORMAL | getattr(cv2, 'WINDOW_GUI_NORMAL', 0)
+            cv2.namedWindow(WINDOW_NAME, flags)
             cv2.resizeWindow(WINDOW_NAME, SCREEN_WIDTH, SCREEN_HEIGHT)
             if not RAW_PREVIEW:
-                cv2.setWindowProperty(WINDOW_NAME,cv2.WND_PROP_FULLSCREEN,cv2.WINDOW_FULLSCREEN)
-        if SHOW_DASHBOARD and not RAW_PREVIEW:
-            cv2.setMouseCallback(WINDOW_NAME,on_dashboard_mouse)
+                request_dashboard_fullscreen()
+            cv2.imshow(WINDOW_NAME, np.zeros((SCREEN_HEIGHT, SCREEN_WIDTH, 3), dtype=np.uint8))
+            cv2.waitKey(50)
+            if not RAW_PREVIEW:
+                # Reassert after mapping for desktops that ignore pre-map requests.
+                request_dashboard_fullscreen()
+                cv2.waitKey(50)
+                request_native_borderless(fullscreen=not dashboard_is_fullscreen())
+                next_fullscreen_retry = time.monotonic() + 0.5
+                cv2.setMouseCallback(WINDOW_NAME,on_dashboard_mouse)
         base_panel = None  # Touch layout renders dynamically.
         display_count, display_start, last_display = 0,time.monotonic(),0.
         display_fps = 0.
@@ -2002,8 +2096,9 @@ def run_station():
         station_started = time.monotonic()
         while not stop_event.is_set():
             now = time.monotonic()
-            if settings_store.error or (motor is not None and (not motor.ready or 'error' in motor.message.lower())): indicate(RED)
-            if now - last_metrics_publish >= 1.0:
+            # Camera-height availability is not an inspection fault.
+            if settings_store.error: indicate(RED)
+            if STREAMLIT_ENABLED and now - last_metrics_publish >= 1.0:
                 publish_shared_metrics()
                 last_metrics_publish = now
             if DB_ENABLED and now - last_heartbeat >= 2.0:
@@ -2020,6 +2115,13 @@ def run_station():
                 if db_queue.qsize() < 8:
                     db_queue.put(('heartbeat', (run_info['session_start'], status, error)))
                 last_heartbeat = now
+            if SHOW_DASHBOARD and not RAW_PREVIEW and now >= next_fullscreen_retry:
+                # Keep kiosk mode active even if the desktop becomes ready late
+                # after reboot or the window manager drops fullscreen later.
+                if not dashboard_is_fullscreen():
+                    request_dashboard_fullscreen()
+                    request_native_borderless(fullscreen=True)
+                next_fullscreen_retry = now + 2.0
             if SHOW_DASHBOARD and now-last_display >= interval:
                 with shared_lock:
                     frame = shared['frame']
@@ -2107,6 +2209,7 @@ def configure_runtime_arguments():
     global CAMERA_WIDTH, CAMERA_HEIGHT, CAMERA_FPS, CAMERA_EXPOSURE
     global CAMERA_TEST, CAMERA_AUTO_MODE, CAMERA_EXPOSURE_US
     global RAW_PREVIEW, DISABLE_VISION, DB_ENABLED, SAVE_MODEL_IMAGES, COUNT_DIRECTION
+    global STREAMLIT_ENABLED
     for _arg_index, _arg in enumerate(sys.argv):
         if _arg == '--camera-size' and _arg_index + 1 < len(sys.argv):
             _parts = sys.argv[_arg_index + 1].lower().split('x')
@@ -2128,6 +2231,7 @@ def configure_runtime_arguments():
     RAW_PREVIEW = '--raw' in sys.argv and '--full' not in sys.argv
     DISABLE_VISION = '--no-vision' in sys.argv
     DB_ENABLED = '--no-db' not in sys.argv
+    STREAMLIT_ENABLED = '--no-streamlit' not in sys.argv
     SAVE_MODEL_IMAGES = '--save-images' in sys.argv and '--no-save-images' not in sys.argv
     COUNT_DIRECTION = 1 if "--direction-down" in sys.argv else -1
 
@@ -2154,7 +2258,8 @@ def initialize_runtime():
         InputVStreamParams, OutputVStreamParams, FormatType,
     )
     from inspections_db import DB_PATH
-    from inspection_preview import PreviewPublisher
+    if STREAMLIT_ENABLED and DB_ENABLED:
+        from inspection_preview import PreviewPublisher
     METRICS_DIRECTORY = DB_PATH.parent / 'shared_data'
     METRICS_FILE = METRICS_DIRECTORY / 'live_metrics.json'
     METRICS_TEMP = METRICS_DIRECTORY / 'live_metrics.tmp'
@@ -2216,8 +2321,11 @@ def _run_main():
     """[DB] Wraps run_station() so every run writes one sessions row, like v2."""
     session_start = datetime.now().astimezone()
     run_info['session_start'] = session_start
-    cleanup_stale_inspection_previews()
-    publish_shared_metrics()  # Reset stale values as soon as a session starts.
+    if STREAMLIT_ENABLED:
+        cleanup_stale_inspection_previews()
+        publish_shared_metrics()  # Reset stale values as soon as a session starts.
+    else:
+        print('[INFO] Streamlit publishing disabled.', flush=True)
     exit_status, error_message = 'Unexpected Exit', None
     writer = threading.Thread(target=db_writer, daemon=True, name='sqlite') if DB_ENABLED else None
     if writer is not None:

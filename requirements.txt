@@ -8,3 +8,5 @@ lgpio
 streamlit==1.67.0
 pandas==2.3.3
 pyarrow==20.0.0
+flask
+protocol
