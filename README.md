@@ -11,7 +11,7 @@ Built around a Raspberry Pi 5 and Hailo-8 AI accelerator, the project combines c
 - **Real-time inspection:** high-frame-rate camera acquisition, contour-based can tracking, and centered image capture.
 - **Hardware-accelerated classification:** six-class AI inference using a compiled Hailo HEF model.
 - **Dual-rim analysis:** independent inner and outer rim detection, circularity measurement, and center alignment.
-- **Adjustable grading:** combined defect confidence, good-can acceptance, and empty-frame thresholds.
+- **Adjustable grading:** bad-can rejection, good-can acceptance, and empty-frame thresholds.
 - **Touchscreen interface:** live inspection results, counters, adjustable vision settings, and motorized camera height controls.
 - **Remote monitoring:** unified Streamlit dashboard accessible over a trusted local network.
 - **Inspection history:** SQLite logging, session reporting, and optional image collection for model improvement.
@@ -57,7 +57,7 @@ The requested camera frame rate is not a guarantee of achieved throughput. Actua
 
 ## AI classification
 
-The classifier distinguishes six categories:
+The classifier distinguishes three categories:
 
 | Class | Description |
 |---|---|
@@ -65,17 +65,15 @@ The classifier distinguishes six categories:
 | `good_can` | Acceptable-looking can |
 | `no_can` | Empty or invalid capture |
 
-Instead of relying exclusively on the highest-scoring class, the application sums the scores of the four defect classes. This allows a can to be identified as defective even when the classifier is uncertain about the specific defect type.
-
 ### Default grading thresholds
 
 | Setting | Default |
 |---|---:|
-| Combined defect confidence | 75% |
+| Bad-can confidence | 75% |
 | Good-can confidence | 60% |
 | No-can confidence | 80% |
 
-A confident empty-frame decision takes precedence, followed by combined defects and then good-can acceptance. The highest-scoring defect supplies the rejection reason. Uncertain classifications are marked for review and currently follow the failure path rather than being automatically accepted. An independent circularity check can also flag a failure.
+A confident empty-frame decision takes precedence, followed by bad-can rejection and then good-can acceptance. Uncertain classifications are marked for review and currently follow the failure path rather than being automatically accepted. An independent circularity check can also flag a failure.
 
 All three thresholds can be adjusted from **Settings → AI decision** without retraining the model. Individual class scores and combined defect confidence are available in terminal diagnostics.
 
