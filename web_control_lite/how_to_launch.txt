@@ -1,0 +1,2 @@
+1. launch web_app.py along witn the ip address: web_app.py --pi 192.168.50.100
+2. open http://127.0.0.1:5000/

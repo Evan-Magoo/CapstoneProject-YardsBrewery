@@ -1,0 +1,10 @@
+{
+    "total_inspected": 0,
+    "graded_count": 0,
+    "pass_count": 0,
+    "fail_count": 0,
+    "pending_count": 0,
+    "pass_rate": 0.0,
+    "last_updated": "2026-12-08T17:15:34.005595-05:00",
+    "station_state": "stopped"
+}

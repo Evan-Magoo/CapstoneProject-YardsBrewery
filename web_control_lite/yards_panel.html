@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YARDS can inspection panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1c1c1b;
+    --panel: #262624;
+    --raised: #2f2e2b;
+    --press: #3a3833;
+    --line: #45423c;
+    --gold: #b39143;
+    --gold-hi: #c9a75a;
+    --gold-dim: #6e5c30;
+    --text: #e6e0d2;
+    --muted: #9c978c;
+    --pass: #86a86f;
+    --fail: #c86552;
+    --warn-bg: #3b3220;
+    --sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --cond: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body { min-height: 100vh; padding: 20px clamp(12px, 3vw, 40px) 32px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+
+  /* ---- header ---- */
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+    max-width: 1180px; margin: 0 auto 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-family: var(--cond); font-weight: 600; font-size: 1.6rem; letter-spacing: .01em; color: #ffffff; }
+  h1 span { color: var(--gold); }
+  .link { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .link label { color: var(--muted); font-size: .9rem; }
+  .link input {
+    width: 11rem; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font: inherit;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
+  .dot.on { background: var(--gold); box-shadow: 0 0 0 3px rgba(179,145,67,.18); }
+  .link-text { color: var(--muted); font-size: .9rem; max-width: 26rem; }
+
+  /* ---- layout ---- */
+  main {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 28px 40px; align-items: start;
+  }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .warn {
+    grid-column: 1 / -1; display: none; padding: 10px 14px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--gold-dim); color: var(--gold-hi);
+  }
+  .warn.err { background: #3a2220; border-color: #7c3a30; color: #e7a395; }
+  .warn.show { display: block; }
+
+  /* ---- d-pad ---- */
+  .pad {
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    aspect-ratio: 1; width: 100%; max-width: 420px; margin: 0 auto;
+  }
+  .key {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: var(--raised); border: 2px solid var(--line); border-radius: 0;
+    font-family: var(--cond); font-weight: 500; font-size: 1rem; color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none;
+    transition: background-color .08s, border-color .08s;
+  }
+  .key svg { width: 46%; max-width: 64px; height: auto; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+  .key:hover:not(:disabled) { border-color: var(--gold-dim); }
+  .key.held, .key:active:not(:disabled) { background: var(--press); border-color: var(--gold); }
+  .key.active { color: var(--gold-hi); border-color: var(--gold); }
+  .up    { grid-area: 1 / 2; border-radius: 10px 10px 0 0; }
+  .left  { grid-area: 2 / 1; border-radius: 10px 0 0 10px; }
+  .mid   { grid-area: 2 / 2; background: var(--panel); border-color: var(--gold-dim); }
+  .right { grid-area: 2 / 3; border-radius: 0 10px 10px 0; }
+  .down  { grid-area: 3 / 2; border-radius: 0 0 10px 10px; flex-direction: column-reverse; }
+  .mid svg { stroke-width: 2.2; }
+  .mid.running { color: var(--gold-hi); border-color: var(--gold); }
+  .mid .icon-stop, .mid.running .icon-start { display: none; }
+  .mid.running .icon-stop { display: block; }
+  .mid small { font-family: var(--sans); font-size: .82rem; color: var(--muted); }
+  .readout {
+    margin: 14px auto 0; max-width: 420px; display: flex; justify-content: space-between; gap: 12px;
+    color: var(--muted); font-size: .92rem;
+  }
+  .readout b { color: var(--text); font-weight: 500; }
+
+  /* ---- presets ---- */
+  .presets { max-width: 420px; margin: 26px auto 0; }
+  .presets h2, .tracker-head { font-family: var(--cond); font-weight: 500; font-size: 1.05rem; margin: 0 0 8px; text-align: center; color: var(--muted); }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .seg button {
+    padding: 14px 6px; background: var(--raised); border: 0; border-left: 2px solid var(--line);
+    font-family: var(--cond); font-size: 1.15rem; font-weight: 500;
+  }
+  .seg button:first-child { border-left: 0; }
+  .seg button:hover:not(:disabled) { background: var(--press); }
+  .seg button.active { background: var(--gold-dim); color: #f3e6c4; }
+
+  /* ---- right column ---- */
+  .viewer {
+    position: relative; border: 3px solid var(--line); border-radius: 0; overflow: hidden;
+    background: #141413; aspect-ratio: 16 / 10;
+  }
+  .viewer.live { border-color: var(--gold-dim); }
+  .viewer img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .viewer:not(.live) img { visibility: hidden; }
+  .viewer .empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; color: var(--muted); text-align: center; padding: 20px;
+  }
+  .viewer .empty svg { width: 120px; height: 120px; stroke: var(--gold-dim); fill: none; stroke-width: 3; }
+  .viewer.live .empty { display: none; }
+  .verdict {
+    position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 6px;
+    background: rgba(28,28,27,.82); font-family: var(--cond); font-weight: 600; font-size: 1rem; display: none;
+  }
+  .viewer.live .verdict.show { display: block; }
+  .verdict.pass { color: var(--pass); } .verdict.fail { color: var(--fail); }
+
+  .tracker { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--line); border-top: 0; }
+  .tally { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px; background: var(--panel); }
+  .tally + .tally { border-left: 3px solid var(--line); }
+  .tally svg { width: 30px; height: 30px; fill: none; stroke-width: 3.2; stroke-linecap: round; }
+  .tally.pass svg { stroke: var(--pass); } .tally.fail svg { stroke: var(--fail); }
+  .tally .n { font-family: var(--cond); font-weight: 600; font-size: 2rem; font-variant-numeric: tabular-nums; min-width: 2ch; }
+  .tally-labels { display: grid; grid-template-columns: 1fr 1fr; text-align: center; color: var(--muted); margin-top: 6px; font-size: .95rem; }
+
+  .run {
+    display: block; width: min(320px, 100%); margin: 22px auto 0; padding: 15px 20px;
+    border-radius: 26px; border: 2px solid var(--gold); background: var(--gold-dim); color: #f6ead0;
+    font-family: var(--cond); font-weight: 600; font-size: 1.2rem;
+  }
+  .run:hover:not(:disabled) { background: var(--gold); color: #1c1c1b; }
+  .run.stop { background: transparent; color: var(--gold-hi); }
+  .run.stop:hover:not(:disabled) { background: var(--press); color: var(--gold-hi); }
+
+  .details {
+    margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  }
+  .details div { background: var(--panel); padding: 9px 12px; box-shadow: 0 0 0 1px var(--line); }
+  .details dt { color: var(--muted); font-size: .82rem; }
+  .details dd { margin: 2px 0 0; font-family: var(--cond); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .small-actions { display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font-size: .85rem; }
+  .textbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .textbtn:hover { color: var(--gold-hi); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>YARDS</span> can inspection panel</h1>
+  <form class="link" id="linkForm">
+    <span class="dot" id="linkDot"></span>
+    <label for="host">IP address</label>
+    <input id="host" name="host" placeholder="192.168.1.42" autocomplete="off" spellcheck="false">
+    <span class="link-text" id="linkText">Not connected</span>
+  </form>
+</header>
+
+<main>
+  <div class="warn" id="warn" role="status"></div>
+
+  <section aria-label="Belt and camera controls">
+    <div class="pad">
+      <button class="key up" data-jog="up" aria-label="Camera up (hold)">
+        Camera up
+        <svg viewBox="0 0 60 60"><path d="M30 6 L52 30 H40 V54 H20 V30 H8 Z"/></svg>
+      </button>
+      <button class="key left" data-belt="left" aria-label="Run belt left">
+        Belt left
+        <svg viewBox="0 0 60 60"><path d="M6 30 L30 8 V20 H54 V40 H30 V52 Z"/></svg>
+      </button>
+      <button class="key mid" id="beltToggle" aria-label="Start or stop belt">
+        <svg viewBox="0 0 60 60" class="icon-start" aria-hidden="true"><path d="M18 12 L48 30 L18 48 Z"/></svg>
+        <svg viewBox="0 0 60 60" class="icon-stop" aria-hidden="true">
+          <rect x="15" y="13" width="10" height="34" rx="1"/><rect x="35" y="13" width="10" height="34" rx="1"/>
+        </svg>
+        <small id="toggleText">Start belt</small>
+      </button>
+      <button class="key right" data-belt="right" aria-label="Run belt right">
+        Belt right
+        <svg viewBox="0 0 60 60"><path d="M54 30 L30 8 V20 H6 V40 H30 V52 Z"/></svg>
+      </button>
+      <button class="key down" data-jog="down" aria-label="Camera down (hold)">
+        Camera down
+        <svg viewBox="0 0 60 60"><path d="M30 54 L52 30 H40 V6 H20 V30 H8 Z"/></svg>
+      </button>
+    </div>
+    <div class="readout">
+      <span>Camera height <b id="camHeight">–</b></span>
+      <span>Belt <b id="beltState">–</b></span>
+    </div>
+
+    <div class="presets">
+      <h2>Presets</h2>
+      <div class="seg" id="presets">
+        <button data-preset="12oz">12 oz.</button>
+        <button data-preset="16oz">16 oz.</button>
+        <button data-preset="19.2oz">19.2 oz.</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Inspection">
+    <div class="viewer" id="viewer">
+      <img id="feed" alt="Live camera view with the rim overlay">
+      <div class="verdict" id="verdict"></div>
+      <div class="empty">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="34" stroke-dasharray="4 6"/></svg>
+        <span id="emptyText">Connect to the Pi to see the camera</span>
+      </div>
+    </div>
+    <div class="tracker" aria-live="polite">
+      <div class="tally pass" title="Passed cans">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/></svg>
+        <span class="n" id="passN">0</span>
+      </div>
+      <div class="tally fail" title="Defective cans">
+        <svg viewBox="0 0 32 32"><path d="M7 7 L25 25 M25 7 L7 25"/></svg>
+        <span class="n" id="failN">0</span>
+      </div>
+    </div>
+    <div class="tally-labels"><span>Pass</span><span>Defect</span></div>
+
+    <button class="run" id="runBtn">Connect</button>
+
+    <dl class="details">
+      <div><dt>Last result</dt><dd id="dLast">–</dd></div>
+      <div><dt>Classifier</dt><dd id="dYolo">–</dd></div>
+      <div><dt>Circularity</dt><dd id="dCirc">–</dd></div>
+      <div><dt>Rejector</dt><dd id="dRej">–</dd></div>
+      <div><dt>Camera rate</dt><dd id="dFps">–</dd></div>
+    </dl>
+    <div class="small-actions">
+      <span>Keys: arrows move, space starts or stops the belt</span>
+      <button class="textbtn" id="resetBtn">Reset counts</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let state = { connected: false, pi: null };
+let busy = false;
+
+async function post(url, body) {
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json();
+    if (!data.ok) showWarn(data.error || "Command failed", true);
+    return data;
+  } catch (e) {
+    showWarn("The web app is not responding. Check that web_app.py is still running.", true);
+    return { ok: false };
+  }
+}
+const command = (cmd, extra = {}) => post("/api/command", { cmd, ...extra });
+
+function showWarn(text, isError) {
+  const w = $("warn");
+  w.textContent = text || "";
+  w.className = "warn" + (text ? " show" : "") + (isError ? " err" : "");
+}
+
+/* ---------- connection + run button ---------- */
+$("linkForm").addEventListener("submit", (e) => { e.preventDefault(); connect(); });
+async function connect() {
+  const host = $("host").value.trim();
+  if (!host) { $("host").focus(); showWarn("Enter the Pi's IP address, then connect.", true); return; }
+  try { localStorage.setItem("piHost", host); } catch (_) {}
+  $("linkText").textContent = "Connecting…";
+  const r = await post("/api/connect", { host });
+  if (r.ok) { showWarn(""); refresh(); }
+}
+
+$("runBtn").addEventListener("click", async () => {
+  if (busy) return;
+  if (!state.connected) return connect();
+  const s = state.pi.state;
+  busy = true; $("runBtn").disabled = true;
+  await command(s === "running" || s === "starting" ? "stop" : "run");
+  busy = false; refresh();
+});
+
+/* ---------- belt ---------- */
+document.querySelectorAll("[data-belt]").forEach((b) =>
+  b.addEventListener("click", () => command("belt_start", { direction: b.dataset.belt }).then(refresh)));
+$("beltToggle").addEventListener("click", () => command("belt_toggle").then(refresh));
+
+/* ---------- camera: hold to move ---------- */
+let jogTimer = null, jogKey = null;
+function startJog(direction, el) {
+  if (!state.connected || jogTimer) return;
+  jogKey = el; el.classList.add("held");
+  command("camera_jog", { direction });
+  jogTimer = setInterval(() => command("camera_jog", { direction }), 200);
+}
+function stopJog() {
+  if (!jogTimer) return;
+  clearInterval(jogTimer); jogTimer = null;
+  if (jogKey) jogKey.classList.remove("held");
+  command("camera_stop");
+}
+document.querySelectorAll("[data-jog]").forEach((b) => {
+  b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); startJog(b.dataset.jog, b); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) => b.addEventListener(ev, stopJog));
+  b.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); startJog(b.dataset.jog, b); } });
+  b.addEventListener("keyup", (e) => { if (e.key === "Enter" || e.key === " ") stopJog(); });
+});
+window.addEventListener("blur", stopJog);
+
+/* ---------- keyboard shortcuts ---------- */
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, button") || e.repeat) return;
+  if (e.key === "ArrowUp")    { e.preventDefault(); startJog("up", document.querySelector(".up")); }
+  if (e.key === "ArrowDown")  { e.preventDefault(); startJog("down", document.querySelector(".down")); }
+  if (e.key === "ArrowLeft")  { e.preventDefault(); command("belt_start", { direction: "left" }); }
+  if (e.key === "ArrowRight") { e.preventDefault(); command("belt_start", { direction: "right" }); }
+  if (e.key === " ")          { e.preventDefault(); command("belt_toggle"); }
+});
+document.addEventListener("keyup", (e) => { if (e.key === "ArrowUp" || e.key === "ArrowDown") stopJog(); });
+
+/* ---------- presets + reset ---------- */
+document.querySelectorAll("[data-preset]").forEach((b) =>
+  b.addEventListener("click", () => command("preset", { name: b.dataset.preset }).then(refresh)));
+$("resetBtn").addEventListener("click", () => {
+  if (confirm("Reset the pass and defect counts to zero?")) command("reset_counts").then(refresh);
+});
+
+/* ---------- live view ---------- */
+let feedOn = false;
+function setFeed(on) {
+  if (on === feedOn) return;
+  feedOn = on;
+  $("feed").src = on ? "/video_feed?t=" + Date.now() : "";
+}
+$("feed").addEventListener("error", () => { feedOn = false; });
+
+/* ---------- status rendering ---------- */
+function render(data) {
+  state = data;
+  const pi = data.pi, connected = data.connected;
+  $("linkDot").classList.toggle("on", connected);
+  $("linkText").textContent = connected ? `Connected to ${data.host}` : (data.error || "Not connected");
+  if (data.host && document.activeElement !== $("host") && !$("host").value) $("host").value = data.host;
+
+  document.querySelectorAll(".key, .seg button, #resetBtn").forEach((b) => (b.disabled = !connected));
+  const run = $("runBtn");
+  run.disabled = busy;
+  run.classList.remove("stop");
+
+  if (!connected || !pi) {
+    run.textContent = "Connect";
+    $("viewer").classList.remove("live");
+    $("emptyText").textContent = "Connect to the Pi to see the camera";
+    setFeed(false);
+    return;
+  }
+
+  const s = pi.state;
+  if (s === "running")       { run.textContent = "Stop program"; run.classList.add("stop"); }
+  else if (s === "starting") { run.textContent = "Starting…"; run.classList.add("stop"); }
+  else                       { run.textContent = "Run program"; }
+
+  setFeed(s === "running");
+  $("viewer").classList.toggle("live", s === "running" && data.video_live);
+  $("emptyText").textContent =
+    s === "starting" ? "Loading the model and opening the camera…" :
+    s === "running"  ? "Waiting for frames…" : "Run the program to see the camera";
+
+  // tracker
+  $("passN").textContent = pi.passed;
+  $("failN").textContent = pi.failed;
+
+  const v = $("verdict");
+  v.className = "verdict" + (pi.last_result === "pass" || pi.last_result === "fail" ? " show " + pi.last_result : "");
+  v.textContent = pi.last_status;
+
+  // belt
+  const belt = pi.belt;
+  $("beltToggle").classList.toggle("running", belt.running);
+  $("toggleText").textContent = belt.running ? "Stop belt" : "Start belt";
+  $("beltToggle").setAttribute("aria-label", belt.running ? "Stop belt" : "Start belt");
+  document.querySelectorAll("[data-belt]").forEach((b) =>
+    b.classList.toggle("active", belt.running && belt.direction === b.dataset.belt));
+  $("beltState").textContent = (belt.running ? `running ${belt.direction}` : "stopped") + (belt.mode === "DRY RUN" ? " (dry run)" : "");
+
+  // camera lift
+  const cam = pi.camera;
+  let h = `${cam.height_in.toFixed(2)} in`;
+  if (cam.moving !== "stopped") h += cam.target_in ? ` → ${cam.target_in.toFixed(2)}` : ` moving ${cam.moving}`;
+  $("camHeight").textContent = h;
+  document.querySelectorAll(".up").forEach((b) => (b.disabled = cam.height_in >= cam.max_in - 0.005));
+  document.querySelectorAll(".down").forEach((b) => (b.disabled = cam.height_in <= cam.min_in + 0.005));
+  document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", pi.profile === b.dataset.preset));
+
+  // details
+  $("dLast").textContent = pi.last_status;
+  $("dYolo").textContent = pi.confidence ? `${pi.yolo_class} ${pi.confidence.toFixed(0)}%` : pi.yolo_class;
+  $("dCirc").textContent = pi.circularity ? pi.circularity.toFixed(2) : "–";
+  $("dRej").textContent = `${pi.rejector.mode}, ${pi.rejector.fired} fired`;
+  $("dFps").textContent = s === "running" ? `${pi.fps.toFixed(0)} fps` : "–";
+
+  // warnings, most severe first
+  if (s === "error")
+    showWarn(`Inspection stopped: ${pi.error}. The belt was stopped. Fix the fault, then run the program again.`, true);
+  else if (belt.running && s !== "running")
+    showWarn("The belt is running but the program is not inspecting. Cans are passing unchecked.", false);
+  else if (belt.running && belt.direction !== belt.forward_direction)
+    showWarn("The belt is running away from the rejector, so defective cans will not be blown off.", false);
+  else if (s === "running" && pi.rejector.mode === "DRY RUN" && !pi.simulated)
+    showWarn("The rejector is in dry run. Defective cans are counted but not removed.", false);
+  else if (!busy) showWarn("");
+}
+
+async function refresh() {
+  try {
+    const r = await fetch("/api/status", { cache: "no-store" });
+    render(await r.json());
+  } catch (e) {
+    render({ connected: false, error: "The web app is not responding" });
+  }
+}
+
+try { const saved = localStorage.getItem("piHost"); if (saved) $("host").value = saved; } catch (_) {}
+refresh();
+setInterval(refresh, 500);
+</script>
+</body>
+</html>

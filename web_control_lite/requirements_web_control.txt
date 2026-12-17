@@ -1,0 +1,6 @@
+flask>=3.0
+opencv-python
+numpy
+# Pi only:
+ultralytics
+gpiozero
